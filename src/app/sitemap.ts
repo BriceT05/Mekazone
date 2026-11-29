@@ -6,11 +6,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getSiteUrl();
   if (!siteUrl) return [];
 
+  const entries: MetadataRoute.Sitemap = [
+    {
+      url: siteUrl,
+      lastModified: new Date(),
+      changeFrequency: "weekly",
+      priority: 1,
+    },
+  ];
+
   const published = getPublishedSlugs();
-  return published.map((slug) => ({
-    url: `${siteUrl}/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly",
-    priority: 0.5,
-  }));
+  for (const slug of published) {
+    entries.push({
+      url: `${siteUrl}/${slug}`,
+      lastModified: new Date(),
+      changeFrequency: "monthly",
+      priority: 0.5,
+    });
+  }
+
+  return entries;
 }
