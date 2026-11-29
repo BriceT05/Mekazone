@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Container } from "@/components/ui/Container";
 import { IconButton } from "@/components/ui/IconButton";
 import { SearchInput } from "@/components/ui/SearchInput";
@@ -25,6 +26,7 @@ const scrollBehavior = (): "auto" | "smooth" =>
   window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const drawerId = useId();
@@ -50,7 +52,7 @@ export function SiteHeader() {
       window.clearTimeout(timer);
       window.removeEventListener("hashchange", onHashChange);
     };
-  }, []);
+  }, [pathname]);
 
   const handleNavClick = (href: string) => {
     setOpen(false);
