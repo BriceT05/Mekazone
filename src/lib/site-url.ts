@@ -28,7 +28,8 @@ function isPrivateOrDevIpv4(hostname: string): boolean {
   if (a === 100 && b >= 64 && b <= 127) return true; // 100.64.0.0/10 CGNAT
   if (a === 192 && b === 0 && c === 0) return true; // 192.0.0.0/24
   if (a === 192 && b === 0 && c === 2) return true; // 192.0.2.0/24 TEST-NET-1
-  if (a === 198 && (b === 18 || b === 19 || b === 51)) return true; // 198.18.0.0/15, 198.51.100.0/24
+  if (a === 198 && (b === 18 || b === 19)) return true; // 198.18.0.0/15
+  if (a === 198 && b === 51 && c === 100) return true; // 198.51.100.0/24 TEST-NET-2
   if (a === 203 && b === 0 && c === 113) return true; // 203.0.113.0/24 TEST-NET-3
   if (a >= 224) return true; // multicast / reserved
   return false;
@@ -105,6 +106,9 @@ function isPrivateOrDevIpv6(hostname: string): boolean {
     const dotted = `${(ipv4Num >>> 24) & 255}.${(ipv4Num >>> 16) & 255}.${(ipv4Num >>> 8) & 255}.${ipv4Num & 255}`;
     return isPrivateOrDevIpv4(dotted);
   }
+
+  // Documentation range 2001:db8::/32.
+  if (g0 === 0x2001 && g1 === 0x0db8) return true;
 
   // 6to4 2002::/16 embeds an IPv4 address.
   if (g0 === 0x2002) {
