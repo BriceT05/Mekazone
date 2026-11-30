@@ -163,7 +163,8 @@ const faqGroups = [
         answer: (
           <p>
             Aucun frais ni délai de livraison n&apos;est confirmé à ce jour. Les
-            conditions de livraison sont en cours de publication. Consultez la
+            modalités applicables seront communiquées lorsqu&apos;elles auront été
+            établies et confirmées. Consultez la
             page{" "}
             <Link
               href="/livraison"
