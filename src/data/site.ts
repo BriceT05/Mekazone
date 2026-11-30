@@ -59,8 +59,8 @@ export const footerCategoryLinks: FooterLink[] = homeCategories.map((category) =
 export const footerDelivery = {
   title: "Livraison",
   // Formulations validées en D2.6bis / D2.8 : aucun délai, tarif, gratuité ni garantie.
-  note: "Livraison au Sénégal 🇸🇳",
-  status: "Conditions de livraison et de retour en cours de publication",
+  note: "Marché visé : Sénégal",
+  status: "Boutique en ligne en préparation",
 };
 
 export const footerCopyright = "© 2026 MEKAZONE";

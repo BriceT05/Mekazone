@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { FaqAccordion } from "@/components/content/FaqAccordion";
@@ -162,7 +163,15 @@ const faqGroups = [
         answer: (
           <p>
             Aucun frais ni délai de livraison n&apos;est confirmé à ce jour. Les
-            conditions de livraison sont en cours de publication.
+            conditions de livraison sont en cours de publication. Consultez la
+            page{" "}
+            <Link
+              href="/livraison"
+              className="font-medium text-bordeaux underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux"
+            >
+              Livraison
+            </Link>{" "}
+            pour l&apos;état actuel des informations.
           </p>
         ),
       },
@@ -171,7 +180,14 @@ const faqGroups = [
         answer: (
           <p>
             Les conditions de retour et de remboursement ne sont pas encore
-            confirmées. La page correspondante est en préparation.
+            confirmées. Consultez la page{" "}
+            <Link
+              href="/retours"
+              className="font-medium text-bordeaux underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux"
+            >
+              Retours et remboursements
+            </Link>{" "}
+            pour l&apos;état actuel des informations.
           </p>
         ),
       },
