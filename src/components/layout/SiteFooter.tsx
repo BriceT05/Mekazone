@@ -2,6 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
+import { getPublishedSlugs } from "@/data/institutional";
+import type { InstitutionalSlug } from "@/types/institutional";
 import {
   brand,
   footerCategoryLinks,
@@ -77,6 +79,22 @@ export function SiteFooter() {
   const hasSocials = footerSocialLinks.length > 0;
   const hasPayments = footerPaymentLabels.length > 0;
 
+  const institutionalLabels: Record<InstitutionalSlug, string> = {
+    "a-propos": "À propos",
+    contact: "Contact",
+    faq: "FAQ",
+    livraison: "Livraison",
+    retours: "Retours",
+    cgv: "CGV",
+    "mentions-legales": "Mentions légales",
+    confidentialite: "Confidentialité",
+  };
+  const institutionalLinks = getPublishedSlugs().map((slug) => ({
+    label: institutionalLabels[slug],
+    href: `/${slug}`,
+  }));
+  const hasInstitutionalLinks = institutionalLinks.length > 0;
+
   return (
     <footer className="bg-noir text-white">
       {/* Filet de signature bordeaux — décoratif */}
@@ -85,7 +103,7 @@ export function SiteFooter() {
       <Container className="py-12 md:py-14 lg:py-16">
         <div className="grid gap-10 md:grid-cols-2 md:gap-x-8 lg:grid-cols-3 lg:gap-x-10 xl:grid-cols-12">
           {/* A. Marque */}
-          <div className="md:col-span-2 lg:col-span-3 xl:col-span-4">
+          <div className="md:col-span-2 lg:col-span-3 xl:col-span-3">
             <Link
               href="/"
               aria-label="MEKAZONE — Accueil"
@@ -118,8 +136,18 @@ export function SiteFooter() {
             id="footer-categories-heading"
             heading="Catégories"
             links={footerCategoryLinks}
-            className="xl:col-span-3"
+            className="xl:col-span-2"
           />
+
+          {/* Informations — liens institutionnels publiés uniquement */}
+          {hasInstitutionalLinks ? (
+            <FooterColumn
+              id="footer-institutional-heading"
+              heading="Informations"
+              links={institutionalLinks}
+              className="xl:col-span-2"
+            />
+          ) : null}
 
           {/* D. Livraison — seules les informations confirmées sont affichées */}
           <section

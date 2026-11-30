@@ -1,7 +1,7 @@
 import type { InstitutionalSlug, PublicationStatus } from "@/types/institutional";
 
 export const institutionalRegistry: Record<InstitutionalSlug, PublicationStatus> = {
-  "a-propos": "draft",
+  "a-propos": "published",
   contact: "draft",
   faq: "draft",
   livraison: "draft",
