@@ -5,13 +5,14 @@ import { productImageUrl } from "@/lib/supabase/config";
 import type { AdminProduct } from "@/components/admin/ProductForm";
 import type { SiteSettings } from "@/types/settings";
 
-const COLUMNS = "id,name,category,price,promo_price,in_stock,is_visible,is_demo,image_path";
+const COLUMNS = "id,name,category,price,promo_price,in_stock,is_visible,is_demo,image_path,description,gallery";
 
-type Row = Omit<AdminProduct, "imageUrl"> & { image_path: string | null };
+type Row = Omit<AdminProduct, "imageUrl" | "gallery"> & { image_path: string | null; gallery: string[] };
 
-const toProduct = ({ image_path, ...row }: Row): AdminProduct => ({
+const toProduct = ({ image_path, gallery, ...row }: Row): AdminProduct => ({
   ...row,
   imageUrl: image_path ? productImageUrl(image_path) : null,
+  gallery: gallery.map((path) => ({ path, url: productImageUrl(path) })),
 });
 
 export async function listProducts(): Promise<AdminProduct[]> {

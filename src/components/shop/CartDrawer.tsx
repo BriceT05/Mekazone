@@ -2,26 +2,20 @@
 
 import { useCallback, useId, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Drawer } from "@/components/ui/Drawer";
 import { Icon } from "@/components/ui/Icon";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
 import { isOrderable, orderHref } from "@/lib/order";
+import { productHref } from "@/lib/product-url";
 import { getUnitPrice } from "@/types/product";
 import { useShop } from "./ShopProvider";
 
 // Vert foncé : texte blanc lisible (le vert clair de WhatsApp ne contraste pas assez).
 const orderClass =
   "inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#0f7050] text-base font-semibold text-white";
-
-function WhatsAppIcon() {
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M3.5 20.5l1.3-4.3a8.6 8.6 0 1 1 3.2 3.1z" />
-      <path d="M9 8.3c-.8 3 3.700 7.400 6.700 6.700l.6-1.700-2.100-1-.9.9c-1.100-.5-2-1.400-2.500-2.500l.9-.9-1-2.100z" />
-    </svg>
-  );
-}
 
 /** Panier : quantités modifiables, total et commande par WhatsApp. */
 export function CartDrawer({ whatsapp }: { whatsapp: string }) {
@@ -97,7 +91,11 @@ function CartDrawerPanel({ whatsapp, onClose }: { whatsapp: string; onClose: () 
                   <Image src={product.image} alt="" fill sizes="80px" className="object-contain p-2" />
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
-                  <p className="text-sm font-semibold leading-snug text-noir">{product.title}</p>
+                  <p className="text-sm font-semibold leading-snug text-noir">
+                    <Link href={productHref(product)} onClick={close} className="underline-offset-4 hover:underline">
+                      {product.title}
+                    </Link>
+                  </p>
                   <p className="mt-0.5 text-xs text-gris-fonce">{formatPrice(unit)}
                     {product.kind === "demo" ? " (prix démo)" : null}</p>
                   <div className="mt-auto flex items-center justify-between pt-2">

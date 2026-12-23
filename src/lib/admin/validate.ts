@@ -35,10 +35,14 @@ export function readProduct(form: FormData) {
     else if (price !== null && promo >= price) errors.promo_price = "Le prix en promotion doit être plus bas que le prix normal.";
   }
 
+  const description = text(form, "description").replace(/\r\n?/g, "\n");
+  if (description.length > 3000) errors.description = "La description est trop longue (3000 caractères maximum).";
+
   return {
     errors,
     values: {
       name,
+      description,
       category,
       price: price ?? 0,
       promo_price: promo,

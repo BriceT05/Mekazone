@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
+import { productHref } from "@/lib/product-url";
+import { getShopData } from "@/lib/shop-data";
 import { getSiteUrl } from "@/lib/site-url";
 import { getPublishedSlugs } from "@/data/institutional";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = getSiteUrl();
   if (!siteUrl) return [];
 
@@ -23,6 +25,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.5,
     });
+  }
+
+  const { products } = await getShopData();
+  for (const product of products) {
+    if (product.kind === "real") entries.push({ url: `${siteUrl}${productHref(product)}`, changeFrequency: "weekly", priority: 0.8 });
   }
 
   return entries;

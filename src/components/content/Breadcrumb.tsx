@@ -10,7 +10,7 @@ type BreadcrumbProps = {
 
 export function Breadcrumb({ items, className }: BreadcrumbProps) {
   return (
-    <nav aria-label="Fil d'Ariane" className={cn("relative isolate before:absolute before:-inset-x-[50vw] before:-top-px before:bottom-0 before:-z-10 before:bg-noir pt-8 text-sm text-white/75 md:pt-10", className)}>
+    <nav aria-label="Fil d'Ariane" className={cn("relative isolate scroll-mt-60 before:absolute before:-inset-x-[50vw] before:-top-px before:bottom-0 before:-z-10 before:bg-noir pt-8 text-sm text-white/75 md:pt-10", className)}>
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((item, index) => {
           const isLast = index === items.length - 1;

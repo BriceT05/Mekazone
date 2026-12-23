@@ -2,6 +2,7 @@ import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import { createClient } from "@supabase/supabase-js";
 import { homeProducts } from "@/data/home";
+import { productSlug } from "@/lib/product-url";
 import { getSupabaseConfig, productImageUrl } from "@/lib/supabase/config";
 import type { Product } from "@/types/product";
 import { emptySettings, type SiteSettings } from "@/types/settings";
@@ -43,7 +44,7 @@ export async function getShopData(): Promise<ShopData> {
     products: products.data.map((row): Product => {
       const base = {
         id: row.id,
-        slug: row.id,
+        slug: productSlug(row.name, row.id),
         title: row.name,
         category: row.category,
         image: productImageUrl(row.image_path),
@@ -59,4 +60,20 @@ export async function getShopData(): Promise<ShopData> {
     }),
     settings: settings.data as SiteSettings,
   };
+}
+
+export type ProductDetails = { description: string; gallery: string[] };
+
+/** Texte et photos de la page produit : lus à part pour ne pas alourdir toutes les pages. */
+export async function getProductDetails(id: string): Promise<ProductDetails> {
+  "use cache";
+  cacheTag(SHOP_TAG);
+  cacheLife("hours");
+
+  const config = getSupabaseConfig();
+  if (!config) return { description: "", gallery: [] };
+  const supabase = createClient(config.url, config.key, { auth: { persistSession: false } });
+  const { data, error } = await supabase.from("products").select("description,gallery").eq("id", id).maybeSingle();
+  if (error) throw new Error(`Lecture du produit : ${error.message}`);
+  return { description: data?.description ?? "", gallery: (data?.gallery ?? []).map(productImageUrl) };
 }

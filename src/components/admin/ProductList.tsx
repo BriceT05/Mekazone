@@ -4,6 +4,7 @@ import { useOptimistic, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { getCategoryLabel } from "@/data/home";
 import { deleteExamples, deleteProduct, setProductFlag } from "@/lib/admin/actions";
+import { productHref, productSlug } from "@/lib/product-url";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
 import type { AdminProduct } from "./ProductForm";
@@ -123,6 +124,16 @@ export function ProductList({ products }: { products: AdminProduct[] }) {
                     {getCategoryLabel(product.category)}
                     {product.is_demo ? <strong className="ml-2 text-rouge">Exemple</strong> : null}
                   </p>
+                  {product.is_visible ? (
+                    <a
+                      href={productHref({ slug: productSlug(product.name, product.id) })}
+                      target="_blank"
+                      aria-label={`Voir la page de ${product.name}`}
+                      className="inline-flex min-h-8 items-center text-base font-semibold text-bordeaux underline underline-offset-4"
+                    >
+                      Voir la page
+                    </a>
+                  ) : null}
                 </div>
               </div>
               <div className="mt-4 flex flex-wrap items-center gap-2 sm:mt-0 sm:max-w-[17rem] sm:justify-end">
