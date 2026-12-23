@@ -132,14 +132,18 @@ function ProductCard({ product }: { product: Product }) {
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-lg bg-white ring-1 ring-gris-fonce/15 transition-shadow duration-300 hover:shadow-elevated">
-      <div className="relative bg-[radial-gradient(circle_at_50%_40%,#ffffff,#ececee_75%)] p-4 sm:p-5">
+      <div className="relative bg-white p-4 sm:p-5">
         <div ref={photoRef} className="relative aspect-square w-full">
           <Image
             src={product.image}
             alt={product.imageAlt ?? product.title}
             fill
             sizes="(min-width: 1280px) 240px, (min-width: 768px) 30vw, 45vw"
-            className="object-contain drop-shadow-[0_14px_12px_rgb(0_0_0/0.22)] transition-transform duration-500 ease-out-strong group-hover:-translate-y-1.5 group-hover:scale-[1.04] motion-reduce:transition-none"
+            className={cn(
+              "object-contain transition-transform duration-500 ease-out-strong group-hover:-translate-y-1.5 group-hover:scale-[1.04] motion-reduce:transition-none",
+              // Photos détourées du site seulement : sur une photo envoyée, l'ombre dessinerait un cadre.
+              product.image.startsWith("/images/products/") && "drop-shadow-[0_14px_12px_rgb(0_0_0/0.22)]",
+            )}
           />
         </div>
         {product.kind === "demo" ? (

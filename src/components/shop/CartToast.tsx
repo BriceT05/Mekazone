@@ -28,7 +28,7 @@ export function CartToast() {
       key={key}
       className="toast-in fixed inset-x-4 bottom-5 z-50 mx-auto flex max-w-md items-center gap-3 rounded-lg bg-noir p-3 text-white shadow-elevated ring-1 ring-white/15 sm:left-6 sm:right-auto sm:mx-0 sm:w-[26rem]"
     >
-      <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-gris-clair">
+      <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-md bg-white">
         <Image src={product.image} alt="" fill sizes="56px" className="object-contain p-1" />
       </span>
       <span className="min-w-0 flex-1 text-sm leading-snug">
