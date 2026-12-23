@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 import { Breadcrumb } from "@/components/content/Breadcrumb";
-import { InfoPanel } from "@/components/content/InfoPanel";
 import { PageHeader } from "@/components/content/PageHeader";
 import { Prose } from "@/components/content/Prose";
 import { RelatedLinks } from "@/components/content/RelatedLinks";
+import { ShopStatus } from "@/components/content/ShopStatus";
 
 export const metadata: Metadata = {
   title: "Retours et remboursements",
@@ -20,13 +20,9 @@ export default function RetoursPage() {
       />
       <PageHeader
         title="Retours et remboursements"
-        intro="La boutique est en préparation. Les conditions de retour, d'échange et de remboursement seront communiquées après validation."
+        intro="Les conditions de retour, d'échange et de remboursement seront communiquées après validation."
       />
-      <InfoPanel title="Statut de la boutique" tone="info">
-        La boutique en ligne est en cours de préparation. Aucune commande réelle
-        ne peut être passée actuellement. Les informations commerciales sont
-        publiées au fur et à mesure de leur confirmation.
-      </InfoPanel>
+      <ShopStatus />
       <Prose className="mt-8">
         <h2 className="font-heading text-xl font-bold text-noir md:text-2xl">
           Aucune politique commerciale de retour publiée

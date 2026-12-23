@@ -12,8 +12,8 @@ export function ContactForm({ settings }: { settings: SiteSettings }) {
     <form method="post" onSubmit={onSubmit}>
       <div className="space-y-6">
         <div className="grid gap-6 sm:grid-cols-2">
-          <Field name="phone" label="Téléphone" type="tel" inputMode="tel" placeholder="77 123 45 67" defaultValue={settings.phone} error={errors.phone} />
-          <Field name="whatsapp" label="WhatsApp" type="tel" inputMode="tel" placeholder="77 123 45 67" defaultValue={settings.whatsapp} error={errors.whatsapp} />
+          <Field name="phone" label="Téléphone" help="Affiché sur le site." type="tel" inputMode="tel" placeholder="77 123 45 67" defaultValue={settings.phone} error={errors.phone} />
+          <Field name="whatsapp" label="WhatsApp" help="Vous y recevrez les commandes." type="tel" inputMode="tel" placeholder="77 123 45 67" defaultValue={settings.whatsapp} error={errors.whatsapp} />
         </div>
         <Field name="email" label="E-mail" inputMode="email" placeholder="contact@exemple.com" defaultValue={settings.email} error={errors.email} />
         <Field name="address" label="Adresse de la boutique" placeholder="Rue, quartier, ville" maxLength={300} defaultValue={settings.address} />

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 
 import { Breadcrumb } from "@/components/content/Breadcrumb";
-import { InfoPanel } from "@/components/content/InfoPanel";
 import { PageHeader } from "@/components/content/PageHeader";
 import { Prose } from "@/components/content/Prose";
 import { RelatedLinks } from "@/components/content/RelatedLinks";
+import { ShopStatus } from "@/components/content/ShopStatus";
 import { formatPrice } from "@/lib/format";
 import { getShopData } from "@/lib/shop-data";
 
@@ -29,7 +29,7 @@ export default async function LivraisonPage() {
         intro={
           zones.length
             ? "Où nous livrons, à quel prix et en combien de temps."
-            : "La boutique en ligne est en préparation. Les modalités de livraison seront communiquées lorsqu'elles auront été établies."
+            : "Les modalités de livraison seront communiquées lorsqu'elles auront été établies."
         }
       />
       {zones.length ? (
@@ -57,11 +57,7 @@ export default async function LivraisonPage() {
       {settings.delivery_note ? (
         <p className="mb-8 max-w-3xl whitespace-pre-line text-base leading-relaxed text-noir">{settings.delivery_note}</p>
       ) : null}
-      <InfoPanel title="Statut de la boutique" tone="info">
-        La boutique en ligne est en cours de préparation. Aucune commande réelle
-        ne peut être passée actuellement. Les informations commerciales sont
-        publiées au fur et à mesure de leur confirmation.
-      </InfoPanel>
+      <ShopStatus />
       {zones.length ? null : <Prose className="mt-8">
         <h2 className="font-heading text-xl font-bold text-noir md:text-2xl">
           Marché visé

@@ -4,19 +4,40 @@ import { useCallback, useId, useRef } from "react";
 import Image from "next/image";
 import { Drawer } from "@/components/ui/Drawer";
 import { Icon } from "@/components/ui/Icon";
+import { cn } from "@/lib/cn";
 import { formatPrice } from "@/lib/format";
+import { isOrderable, orderHref } from "@/lib/order";
 import { getUnitPrice } from "@/types/product";
 import { useShop } from "./ShopProvider";
 
-/** Panier : quantités modifiables, sous-total, aucune commande possible. */
-export function CartDrawer() {
-  const { cartOpen, setCartOpen } = useShop();
-  if (!cartOpen) return null;
-  return <CartDrawerPanel onClose={() => setCartOpen(false)} />;
+// Vert foncé : texte blanc lisible (le vert clair de WhatsApp ne contraste pas assez).
+const orderClass =
+  "inline-flex h-12 w-full items-center justify-center gap-2 rounded-md bg-[#0f7050] text-base font-semibold text-white";
+
+function WhatsAppIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 20.5l1.3-4.3a8.6 8.6 0 1 1 3.2 3.1z" />
+      <path d="M9 8.3c-.8 3 3.700 7.400 6.700 6.700l.6-1.700-2.100-1-.9.9c-1.100-.5-2-1.400-2.500-2.500l.9-.9-1-2.100z" />
+    </svg>
+  );
 }
 
-function CartDrawerPanel({ onClose }: { onClose: () => void }) {
+/** Panier : quantités modifiables, total et commande par WhatsApp. */
+export function CartDrawer({ whatsapp }: { whatsapp: string }) {
+  const { cartOpen, setCartOpen } = useShop();
+  if (!cartOpen) return null;
+  return <CartDrawerPanel whatsapp={whatsapp} onClose={() => setCartOpen(false)} />;
+}
+
+function CartDrawerPanel({ whatsapp, onClose }: { whatsapp: string; onClose: () => void }) {
   const { lines, itemCount, subtotal, setQuantity, removeFromCart } = useShop();
+  const href = orderHref(whatsapp, lines);
+  const hasDemo = lines.some(({ product }) => product.kind === "demo");
+  // Même total que dans le message : les exemples ne comptent pas.
+  const orderTotal = lines
+    .filter(({ product }) => isOrderable(product))
+    .reduce((sum, { product, quantity }) => sum + (getUnitPrice(product)?.amount ?? 0) * quantity, 0);
   const id = useId();
   // Le déclencheur est l'élément qui avait le focus à l'ouverture (bouton Panier ou
   // bouton « Ajouter au panier ») : le focus y revient à la fermeture.
@@ -35,20 +56,26 @@ function CartDrawerPanel({ onClose }: { onClose: () => void }) {
       footer={
         <div className="space-y-3">
           <div className="flex items-baseline justify-between">
-            <span className="text-sm font-medium text-gris-fonce">Sous-total</span>
-            <span className="font-heading text-xl font-bold text-noir">{formatPrice(subtotal)}</span>
+            <span className="text-sm font-medium text-gris-fonce">{href ? "Total hors livraison" : "Sous-total"}</span>
+            <span className="font-heading text-xl font-bold text-noir">{formatPrice(href ? orderTotal : subtotal)}</span>
           </div>
           <p className="text-xs leading-relaxed text-gris-fonce">
-            La commande en ligne n&apos;est pas encore ouverte.
-            {lines.some(({ product }) => product.kind === "demo") ? " Les produits « démo » ont un prix fictif." : null}
+            {!whatsapp
+              ? "La commande en ligne n'est pas encore ouverte."
+              : href
+                ? "Votre message est déjà écrit : il vous reste à l'envoyer. Nous confirmons ensuite la disponibilité, la livraison et le paiement."
+                : null}
+            {hasDemo ? " Les produits « démo » sont des exemples : ils ne peuvent pas être commandés." : null}
           </p>
-          <button
-            type="button"
-            disabled
-            className="inline-flex h-12 w-full items-center justify-center rounded-md bg-bordeaux text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            Commander — bientôt disponible
-          </button>
+          {href ? (
+            <a href={href} target="_blank" rel="noopener noreferrer" className={cn(orderClass, "pressable hover:bg-[#0d5f43]")}>
+              <WhatsAppIcon /> Commander sur WhatsApp
+            </a>
+          ) : (
+            <button type="button" disabled className={cn(orderClass, "cursor-not-allowed opacity-60")}>
+              {whatsapp ? <><WhatsAppIcon /> Commander sur WhatsApp</> : "Commander — bientôt disponible"}
+            </button>
+          )}
         </div>
       }
     >

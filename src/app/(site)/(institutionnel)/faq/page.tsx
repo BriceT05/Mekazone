@@ -3,16 +3,17 @@ import Link from "next/link";
 
 import { Breadcrumb } from "@/components/content/Breadcrumb";
 import { FaqAccordion } from "@/components/content/FaqAccordion";
-import { InfoPanel } from "@/components/content/InfoPanel";
 import { PageHeader } from "@/components/content/PageHeader";
 import { RelatedLinks } from "@/components/content/RelatedLinks";
+import { ShopStatus } from "@/components/content/ShopStatus";
 import { getShopData, type ShopData } from "@/lib/shop-data";
+import { canOrder } from "@/lib/order";
 import { hasContact } from "@/types/settings";
 
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Retrouvez les informations disponibles sur MEKAZONE, ses univers de produits et l'état de préparation de sa boutique en ligne au Sénégal.",
+    "Retrouvez les informations disponibles sur MEKAZONE, ses produits, les commandes et la livraison au Sénégal.",
 };
 
 const linkClass =
@@ -21,6 +22,7 @@ const linkClass =
 /** Les réponses suivent ce qui est saisi dans l'admin (produits, livraison, paiements, contact). */
 const getFaqGroups = ({ products, settings }: ShopData) => {
   const hasRealProducts = products.some((product) => product.kind === "real");
+  const open = canOrder(settings, products);
   return [
   {
     title: "MEKAZONE et la boutique",
@@ -30,7 +32,7 @@ const getFaqGroups = ({ products, settings }: ShopData) => {
         answer: (
           <>
             <p>
-              MEKAZONE est une boutique e-commerce mono-vendeur en préparation,
+              MEKAZONE est une boutique e-commerce mono-vendeur
               consacrée aux pièces détachées, accessoires et équipements pour
               l&apos;automobile, la moto, les machines, l&apos;informatique et la
               téléphonie.
@@ -44,7 +46,9 @@ const getFaqGroups = ({ products, settings }: ShopData) => {
       },
       {
         question: "La boutique est-elle déjà ouverte ?",
-        answer: (
+        answer: open ? (
+          <p>Oui. Ajoutez vos produits au panier, puis envoyez votre commande sur WhatsApp.</p>
+        ) : (
           <p>
             Non. La boutique en ligne est en cours de préparation. Les
             informations commerciales sont publiées au fur et à mesure de leur
@@ -54,7 +58,9 @@ const getFaqGroups = ({ products, settings }: ShopData) => {
       },
       {
         question: "Quand la boutique sera-t-elle disponible ?",
-        answer: (
+        answer: open ? (
+          <p>Elle est déjà disponible : les commandes se passent sur WhatsApp, depuis le panier.</p>
+        ) : (
           <p>
             Aucune date d&apos;ouverture n&apos;est confirmée à ce jour. Le statut
             de la boutique est mis à jour au fur et à mesure de la confirmation
@@ -88,7 +94,7 @@ const getFaqGroups = ({ products, settings }: ShopData) => {
       {
         question: "Les produits affichés sont-ils déjà en vente ?",
         answer: hasRealProducts ? (
-          <p>La sélection est affichée avec ses prix, mais la commande en ligne n&apos;est pas encore ouverte. Les produits marqués « Démo » sont des exemples.</p>
+          <p>La sélection est affichée avec ses prix {open ? "et se commande sur WhatsApp depuis le panier." : "mais la commande n'est pas encore ouverte."} Les produits marqués « Démo » sont des exemples.</p>
         ) : (
           <p>
             Non. Les visuels et références affichés sont des exemples de
@@ -135,7 +141,9 @@ const getFaqGroups = ({ products, settings }: ShopData) => {
     items: [
       {
         question: "Peut-on passer commande aujourd'hui ?",
-        answer: (
+        answer: open ? (
+          <p>Oui, sur WhatsApp. Ouvrez votre panier et choisissez « Commander sur WhatsApp » : le message est déjà écrit, il vous reste à l&apos;envoyer.</p>
+        ) : (
           <p>
             Non. Aucune procédure de commande n&apos;est actuellement disponible.
             La boutique est en préparation.
@@ -170,7 +178,7 @@ const getFaqGroups = ({ products, settings }: ShopData) => {
       {
         question: "MEKAZONE livre-t-il déjà ?",
         answer: settings.delivery_zones.length > 0 ? (
-          <p>Zones de livraison : {settings.delivery_zones.map((zone) => zone.name).join(", ")}. La commande en ligne n&apos;est pas encore ouverte.</p>
+          <p>Zones de livraison : {settings.delivery_zones.map((zone) => zone.name).join(", ")}.</p>
         ) : (
           <p>
             Le Sénégal est le marché visé. Les zones de livraison précises, les
@@ -270,12 +278,9 @@ export default async function FaqPage() {
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "FAQ" }]} />
       <PageHeader
         title="Questions fréquentes"
-        intro="Retrouvez les informations disponibles sur MEKAZONE, ses univers de produits et l'état de préparation de sa boutique en ligne au Sénégal."
+        intro="Retrouvez les informations disponibles sur MEKAZONE, ses produits, les commandes et la livraison au Sénégal."
       />
-      <InfoPanel title="Statut de la boutique" tone="info">
-        La boutique en ligne est en cours de préparation. Les informations
-        commerciales sont publiées au fur et à mesure de leur confirmation.
-      </InfoPanel>
+      <ShopStatus />
       {faqGroups.map((group) => (
         <section key={group.title} className="mt-8">
           <h2 className="font-heading text-xl font-bold text-noir md:text-2xl">

@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
 
 import { Breadcrumb } from "@/components/content/Breadcrumb";
-import { InfoPanel } from "@/components/content/InfoPanel";
 import { PageHeader } from "@/components/content/PageHeader";
 import { Prose } from "@/components/content/Prose";
 import { RelatedLinks } from "@/components/content/RelatedLinks";
+import { ShopStatus } from "@/components/content/ShopStatus";
 
 export const metadata: Metadata = {
   title: "À propos",
   description:
-    "MEKAZONE : pièces, accessoires et équipements pour l’automobile, la moto, les machines, l’informatique et la téléphonie. Boutique en ligne en préparation.",
+    "MEKAZONE : pièces, accessoires et équipements pour l’automobile, la moto, les machines, l’informatique et la téléphonie.",
 };
 
 export default function AProposPage() {
@@ -18,7 +18,7 @@ export default function AProposPage() {
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "À propos" }]} />
       <PageHeader
         title="À propos de MEKAZONE"
-        intro="MEKAZONE est une boutique e-commerce mono-vendeur en préparation, consacrée aux pièces détachées, accessoires et équipements pour l’automobile, la moto, les machines, l’informatique et la téléphonie."
+        intro="MEKAZONE est une boutique e-commerce mono-vendeur consacrée aux pièces détachées, accessoires et équipements pour l’automobile, la moto, les machines, l’informatique et la téléphonie."
       />
       <Prose>
         <p>
@@ -34,11 +34,7 @@ export default function AProposPage() {
           Informatique, Téléphonie, Accessoires et composants.
         </p>
       </Prose>
-      <InfoPanel className="mt-10" title="Statut de la boutique" tone="info">
-        La boutique en ligne est en cours de préparation. Les informations
-        commerciales (coordonnées, livraison, retours, paiements) sont publiées
-        au fur et à mesure de leur confirmation.
-      </InfoPanel>
+      <ShopStatus className="mt-10" />
       <RelatedLinks
         links={[
           { label: "Accueil", href: "/" },

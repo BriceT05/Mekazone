@@ -35,11 +35,11 @@ export type InfoItem = {
 };
 
 /** A. Barre supérieure — le téléphone remplace la mention d'attente dès qu'il est saisi dans l'admin. */
-export function getTopBarItems(settings: SiteSettings): InfoItem[] {
+export function getTopBarItems(settings: SiteSettings, open: boolean): InfoItem[] {
   const number = settings.phone || settings.whatsapp;
   return [
     { icon: "truck", title: "Livraison au Sénégal" },
-    { icon: "shield-check", title: "Boutique en préparation" },
+    { icon: "shield-check", title: open ? "Commande sur WhatsApp" : "Boutique en préparation" },
     { icon: "headset", title: number ? `Service client : ${number}` : "Service client : bientôt disponible" },
   ];
 }

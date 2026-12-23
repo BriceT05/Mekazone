@@ -12,7 +12,7 @@ import {
 import { getUnitPrice, isSoldOut, type Product } from "@/types/product";
 
 // État partagé de la boutique : produits, panier (persisté dans le navigateur), recherche
-// et filtre de catégorie. Aucune commande ne peut encore être passée.
+// et filtre de catégorie. La commande part sur WhatsApp.
 
 const STORAGE_KEY = "mekazone-demo-cart";
 const MAX_QUANTITY = 99;

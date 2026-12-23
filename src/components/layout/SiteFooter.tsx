@@ -72,7 +72,7 @@ function FooterColumn({
   );
 }
 
-export function SiteFooter({ settings }: { settings: SiteSettings }) {
+export function SiteFooter({ settings, open }: { settings: SiteSettings; open: boolean }) {
   const footerSocialLinks = [
     { label: "Facebook", href: settings.facebook },
     { label: "Instagram", href: settings.instagram },
@@ -169,7 +169,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
                 {zones || footerDelivery.note}
               </p>
               <p className="mt-1.5 font-body text-sm leading-relaxed text-white/70">
-                {footerDelivery.status}
+                {open ? "Commande sur WhatsApp depuis le panier" : footerDelivery.status}
               </p>
             </div>
           </section>

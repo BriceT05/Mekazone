@@ -6,11 +6,13 @@ import { CartDrawer } from "@/components/shop/CartDrawer";
 import { CartToast } from "@/components/shop/CartToast";
 import { ShopProvider } from "@/components/shop/ShopProvider";
 import { getTopBarItems } from "@/data/home";
+import { canOrder } from "@/lib/order";
 import { getShopData } from "@/lib/shop-data";
 
 /** Cadre du site public : en-tête, panier et pied de page. L'admin ne l'utilise pas. */
 export async function SiteShell({ children }: { children: ReactNode }) {
   const { products, settings } = await getShopData();
+  const open = canOrder(settings, products);
   return (
     <>
       <a
@@ -20,12 +22,12 @@ export async function SiteShell({ children }: { children: ReactNode }) {
         Aller au contenu
       </a>
       <ShopProvider products={products}>
-        <SiteHeader topBarItems={getTopBarItems(settings)} />
+        <SiteHeader topBarItems={getTopBarItems(settings, open)} />
         <main id="contenu" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <SiteFooter settings={settings} />
-        <CartDrawer />
+        <SiteFooter settings={settings} open={open} />
+        <CartDrawer whatsapp={settings.whatsapp} />
         <CartToast />
         <BackToTop />
       </ShopProvider>
