@@ -1,52 +1,72 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import Image from "next/image";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { IconButton } from "@/components/ui/IconButton";
+import { cn } from "@/lib/cn";
+import { Icon } from "./Icon";
 
-export type DrawerItem = { label: string; href: string };
-
-type MobileDrawerProps = {
+type DrawerProps = {
   id: string;
-  items: DrawerItem[];
+  title: string;
+  side?: "left" | "right";
   onClose: () => void;
-  triggerRef: React.RefObject<HTMLButtonElement | null>;
+  triggerRef: React.RefObject<HTMLElement | null>;
+  /** Ferme automatiquement le tiroir au passage en desktop (menu mobile). */
+  closeOnDesktop?: boolean;
+  children: ReactNode;
+  footer?: ReactNode;
 };
 
 const FOCUSABLE =
-  'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])';
+  'a[href], button:not([disabled]), input:not([disabled]), textarea, select, [tabindex]:not([tabindex="-1"])';
 
 const DESKTOP_QUERY = "(min-width: 768px)";
 
-export function MobileDrawer({ id, items, onClose, triggerRef }: MobileDrawerProps) {
+/**
+ * Tiroir modal accessible (dialogue) rendu dans un portail : verrouillage du défilement,
+ * contenu environnant rendu `inert`, piège de focus, fermeture par Escape, clic sur le
+ * voile ou changement de route, restitution du focus au déclencheur.
+ */
+export function Drawer({
+  id,
+  title,
+  side = "left",
+  onClose,
+  triggerRef,
+  closeOnDesktop = false,
+  children,
+  footer,
+}: DrawerProps) {
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const pathname = usePathname();
   const openedOnPath = useRef(pathname);
 
-  // Ferme le tiroir si la route change (les liens d'ancre ne modifient pas le pathname).
+  // Référence stable : les effets ne sont pas relancés quand le parent recrée onClose.
+  const onCloseRef = useRef(onClose);
   useEffect(() => {
-    if (pathname !== openedOnPath.current) onClose();
-  }, [pathname, onClose]);
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
-  // Ferme le tiroir au passage en desktop : sinon le panneau resterait monté
-  // (md:hidden) tout en gardant le défilement du document verrouillé.
   useEffect(() => {
+    if (pathname !== openedOnPath.current) onCloseRef.current();
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!closeOnDesktop) return;
     const mq = window.matchMedia(DESKTOP_QUERY);
     if (mq.matches) {
-      onClose();
+      onCloseRef.current();
       return;
     }
     const onChange = (event: MediaQueryListEvent) => {
-      if (event.matches) onClose();
+      if (event.matches) onCloseRef.current();
     };
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
-  }, [onClose]);
+  }, [closeOnDesktop]);
 
   // Verrouille le défilement du document et restaure la position exacte au démontage.
   useEffect(() => {
@@ -63,7 +83,6 @@ export function MobileDrawer({ id, items, onClose, triggerRef }: MobileDrawerPro
 
     html.style.overflow = "hidden";
     html.style.scrollbarGutter = "stable";
-    // Technique iOS : le document ne défile plus, la position visuelle est conservée.
     body.style.position = "fixed";
     body.style.top = `-${scrollY}px`;
     body.style.width = "100%";
@@ -74,30 +93,31 @@ export function MobileDrawer({ id, items, onClose, triggerRef }: MobileDrawerPro
       body.style.position = previous.bodyPosition;
       body.style.top = previous.bodyTop;
       body.style.width = previous.bodyWidth;
-      // Restauration instantanée : sans cela, `scroll-behavior: smooth` animerait
-      // le retour et la position ne serait pas exacte au démontage.
       window.scrollTo({ top: scrollY, left: 0, behavior: "instant" });
     };
   }, []);
 
-  // Rend inerte tout ce qui entoure le tiroir (le dialogue, lui, reste actif).
+  // Rend inerte tout ce qui entoure le tiroir.
   useEffect(() => {
     const root = panelRef.current?.closest<HTMLElement>("[data-drawer-root]");
     const trigger = triggerRef.current;
     const neighbours = Array.from(document.body.children).filter(
       (element): element is HTMLElement =>
-        element instanceof HTMLElement && element !== root && !element.hasAttribute("inert"),
+        element instanceof HTMLElement &&
+        element !== root &&
+        !element.hasAttribute("inert") &&
+        // La région aria-live globale doit rester active pour annoncer les actions du panier.
+        !element.hasAttribute("data-live-region"),
     );
     neighbours.forEach((element) => element.setAttribute("inert", ""));
 
     return () => {
       neighbours.forEach((element) => element.removeAttribute("inert"));
-      // Restitue le focus au déclencheur s'il est encore affiché (il est masqué en desktop).
       if (trigger && trigger.isConnected && trigger.offsetParent !== null) trigger.focus();
     };
   }, [triggerRef]);
 
-  // Focus initial, piège de tabulation, fermeture par Escape et garde-fou focusin.
+  // Focus initial, piège de tabulation, Escape et garde-fou focusin.
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
@@ -112,16 +132,12 @@ export function MobileDrawer({ id, items, onClose, triggerRef }: MobileDrawerPro
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        onClose();
+        onCloseRef.current();
         return;
       }
       if (event.key !== "Tab") return;
-
       const focusable = getFocusable();
       if (focusable.length === 0) return;
-
-      // Cycle géré explicitement : Safari ne place pas les liens dans l'ordre de
-      // tabulation par défaut, ce qui laisserait le focus sortir du dialogue.
       event.preventDefault();
       const index = focusable.indexOf(document.activeElement as HTMLElement);
       const next = event.shiftKey
@@ -137,50 +153,47 @@ export function MobileDrawer({ id, items, onClose, triggerRef }: MobileDrawerPro
 
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("focusin", onFocusIn);
-
     return () => {
       window.clearTimeout(focusTimer);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("focusin", onFocusIn);
     };
-  }, [onClose]);
+  }, []);
 
   return createPortal(
-    <div data-drawer-root className="fixed inset-0 z-[60] md:hidden">
-      <div className="absolute inset-0 bg-noir/40" aria-hidden="true" onClick={onClose} />
+    <div data-drawer-root className={cn("fixed inset-0 z-[60]", closeOnDesktop && "md:hidden")}>
+      <div
+        className="drawer-veil absolute inset-0 bg-noir/60"
+        aria-hidden="true"
+        onClick={() => onCloseRef.current()}
+      />
       <div
         ref={panelRef}
         id={id}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="absolute inset-y-0 left-0 flex h-[100dvh] max-h-[100dvh] w-72 max-w-[85vw] flex-col bg-white shadow-elevated"
+        className={cn(
+          "absolute inset-y-0 flex h-[100dvh] max-h-[100dvh] w-80 max-w-[88vw] flex-col bg-white shadow-elevated",
+          side === "left" ? "drawer-panel-left left-0" : "drawer-panel-right right-0 sm:w-96",
+        )}
       >
-        <div className="flex h-16 shrink-0 items-center justify-between border-b border-gris-fonce/10 px-4">
-          <h2 id={titleId} className="font-heading text-lg font-extrabold text-bordeaux">
-            MEKAZONE
+        <div className="flex h-16 shrink-0 items-center justify-between bg-noir px-4 text-white">
+          <h2 id={titleId} className="font-heading text-lg font-bold">
+            {title}
           </h2>
-          <IconButton ref={closeButtonRef} aria-label="Fermer" onClick={onClose}>
-            <Image src="/icons/ui/close.svg" alt="" width={20} height={20} />
-          </IconButton>
+          <button
+            ref={closeButtonRef}
+            type="button"
+            aria-label="Fermer"
+            onClick={() => onCloseRef.current()}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md text-white hover:bg-white/10"
+          >
+            <Icon name="close" />
+          </button>
         </div>
-        <nav
-          aria-label="Navigation mobile"
-          className="flex-1 overflow-y-auto overscroll-contain p-4"
-        >
-          <div className="flex flex-col">
-            {items.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-noir transition-[color,background-color] hover:bg-gris-clair"
-                onClick={onClose}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
+        <div className="flex-1 overflow-y-auto overscroll-contain">{children}</div>
+        {footer ? <div className="shrink-0 border-t border-gris-fonce/10 p-4">{footer}</div> : null}
       </div>
     </div>,
     document.body,

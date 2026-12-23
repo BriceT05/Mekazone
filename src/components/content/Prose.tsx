@@ -14,7 +14,7 @@ const sizeClasses: Record<NonNullable<ProseProps["size"]>, string> = {
 
 export function Prose({ children, size = "md", className }: ProseProps) {
   return (
-    <div className={cn("max-w-2xl text-noir", sizeClasses[size], className)}>
+    <div className={cn("max-w-2xl text-noir [&_h2+p]:mt-3 [&_h2:not(:first-child)]:mt-10 [&_li]:mt-1.5 [&_li]:marker:text-bordeaux [&_p]:mt-4 [&_ul]:mt-3", sizeClasses[size], className)}>
       {children}
     </div>
   );

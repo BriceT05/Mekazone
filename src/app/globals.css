@@ -10,6 +10,7 @@
 
   /* Typographie — tokens Tailwind distincts des variables injectees par next/font */
   --font-heading: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-wide: var(--font-archivo-wide), var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
   --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 
   /* Rayons */
@@ -21,6 +22,9 @@
   /* Ombres */
   --shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-elevated: 0 8px 24px -8px rgb(0 0 0 / 0.18);
+
+  /* Mouvement */
+  --ease-out-strong: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @layer base {
@@ -47,5 +51,110 @@
   :focus-visible {
     outline: 2px solid var(--color-bordeaux);
     outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------------ Mouvement
+   Un seul moment orchestré : les phares du hero s'allument à l'arrivée.
+   Tout le reste répond à une action (ouvrir, filtrer, ajouter au panier). */
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-lights {
+    animation: hero-lights 1.5s linear 0.25s both;
+  }
+
+  .hero-brand {
+    animation: hero-brand 0.9s var(--ease-out-strong) 0.95s both;
+  }
+
+  .hero-copy {
+    animation: hero-copy 0.7s ease-out 1.2s both;
+  }
+
+  .drawer-veil {
+    animation: fade-in 0.25s ease-out;
+  }
+
+  .drawer-panel-left {
+    animation: drawer-left 0.38s var(--ease-out-strong);
+  }
+
+  .drawer-panel-right {
+    animation: drawer-right 0.38s var(--ease-out-strong);
+  }
+
+  .menu-panel {
+    animation: menu-open 0.28s var(--ease-out-strong);
+  }
+
+  .toast-in {
+    animation: toast-in 0.4s var(--ease-out-strong);
+  }
+
+  .count-bump {
+    animation: count-bump 0.45s var(--ease-out-strong);
+  }
+
+  .photo-swap {
+    animation: fade-in 0.35s ease-out;
+  }
+}
+
+/* Deux hésitations, puis pleine lumière. */
+@keyframes hero-lights {
+  0%, 8% { opacity: 0; }
+  12% { opacity: 0.85; }
+  17%, 30% { opacity: 0.05; }
+  35% { opacity: 0.7; }
+  40%, 48% { opacity: 0.15; }
+  62% { opacity: 1; }
+  100% { opacity: 1; }
+}
+
+@keyframes hero-brand {
+  from { clip-path: inset(-10% 0 -10% 100%); transform: translateX(3rem); }
+  to { clip-path: inset(-10% -5% -10% -5%); transform: none; }
+}
+
+@keyframes hero-copy {
+  from { opacity: 0; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes drawer-left {
+  from { transform: translateX(-100%); }
+}
+
+@keyframes drawer-right {
+  from { transform: translateX(100%); }
+}
+
+@keyframes menu-open {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 -2rem -3rem -2rem); }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(1.5rem); }
+}
+
+@keyframes count-bump {
+  40% { transform: scale(1.45); }
+}
+
+/* Filtrage du catalogue : les cartes glissent vers leur nouvelle place. */
+::view-transition-group(*) {
+  animation-duration: 0.35s;
+  animation-timing-function: var(--ease-out-strong);
+}
+
+/* Boutons : léger enfoncement au clic. */
+@utility pressable {
+  transition: background-color 0.2s, color 0.2s, transform 0.15s var(--ease-out-strong);
+  &:active {
+    transform: scale(0.97);
   }
 }

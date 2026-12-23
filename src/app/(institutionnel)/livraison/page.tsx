@@ -17,7 +17,6 @@ export default function LivraisonPage() {
     <>
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Livraison" }]} />
       <PageHeader
-        eyebrow="MEKAZONE"
         title="Livraison"
         intro="La boutique en ligne est en préparation. Les modalités de livraison seront communiquées lorsqu'elles auront été établies."
       />

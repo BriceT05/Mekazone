@@ -15,7 +15,7 @@ export function RelatedLinks({ links, title = "À lire aussi", className }: Rela
     <nav aria-labelledby="related-links-heading" className={cn("mt-10", className)}>
       <h2
         id="related-links-heading"
-        className="text-sm font-bold uppercase tracking-[0.18em] text-gris-fonce"
+        className="text-xl font-bold text-noir"
       >
         {title}
       </h2>
@@ -24,7 +24,7 @@ export function RelatedLinks({ links, title = "À lire aussi", className }: Rela
           <li key={link.href}>
             <Link
               href={link.href}
-              className="inline-flex min-h-11 items-center rounded-md border border-gris-fonce/20 px-3 text-sm font-medium text-noir transition-colors hover:border-bordeaux hover:text-bordeaux focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux"
+              className="inline-flex min-h-11 items-center rounded-full border border-gris-fonce/25 px-5 text-sm font-medium text-noir transition-colors hover:border-bordeaux hover:text-bordeaux focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux"
             >
               {link.label}
             </Link>

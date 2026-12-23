@@ -242,7 +242,6 @@ export default function FaqPage() {
     <>
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "FAQ" }]} />
       <PageHeader
-        eyebrow="MEKAZONE"
         title="Questions fréquentes"
         intro="Retrouvez les informations disponibles sur MEKAZONE, ses univers de produits et l'état de préparation de sa boutique en ligne au Sénégal."
       />

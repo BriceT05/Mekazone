@@ -1,99 +1,126 @@
 import type { Category } from "@/types/category";
 import type { Product } from "@/types/product";
 
-export const heroContent = {
-  eyebrow: "MEKAZONE",
-  title: "L'automobile, la moto et la tech au meilleur prix",
-  subtitle:
-    "Pièces, accessoires et équipements sélectionnés pour les passionnés et les professionnels.",
-  primaryCta: "Découvrir la boutique",
-  secondaryCta: "Voir les promotions",
-  imageAlt: "Illustration hero MEKAZONE",
+// Contenus de la page d'accueil, structurés selon la maquette de référence
+// (cahier des charges « maquette exacte », blocs A à I).
+//
+// Règle éditoriale : la mise en page reprend la maquette, mais aucun texte ne promet
+// un délai, une garantie, un moyen de paiement, une promotion ou une coordonnée
+// non confirmés (cahier § 0 et § 11, lots D2.5 / D2.6bis).
+
+export type IconName =
+  | "truck"
+  | "shield-check"
+  | "headset"
+  | "check"
+  | "package"
+  | "credit-card"
+  | "map-pin"
+  | "user"
+  | "cart"
+  | "search"
+  | "menu"
+  | "chevron-down"
+  | "arrow-right"
+  | "close"
+  | "plus"
+  | "minus"
+  | "trash";
+
+export type InfoItem = {
+  icon: IconName;
+  title: string;
+  text?: string;
 };
 
-// Les bannières B2/B3 sont des photographies brutes : ces contenus sont rendus
-// en HTML/CSS par-dessus l'image (aucun texte incrusté dans les fichiers).
-export const promoContent = {
-  large: {
-    eyebrow: "Atelier & performance",
-    title: "L'atelier, sans compromis",
-    subtitle: "Outillage et équipements sélectionnés pour les professionnels.",
-    ctaLabel: "Découvrir la sélection",
-    imageAlt:
-      "Mécanicien assemblant un bloc-moteur avec une visseuse pneumatique",
-  },
-  sidebar: {
-    eyebrow: "Pièces & outillage",
-    title: "L'outillage de l'atelier",
-    subtitle: "Douilles, clés et accessoires pour travailler proprement.",
-    ctaLabel: "Explorer l'outillage",
-    imageAlt: "Coffret de douilles et de clés rangé dans un bac d'atelier",
-  },
-  // Contenu descriptif uniquement : les univers et familles de produits, sans
-  // prestation, délai, zone de livraison, garantie ni engagement commercial.
-  editorial: {
-    eyebrow: "Univers MEKAZONE",
-    title: "L'atelier et la route, au même endroit",
-    // Espaces insécables avant le deux-points : évite un « : » orphelin en début de ligne sur mobile.
-    body: "Pièces automobile, équipements moto, machines d'atelier, informatique et téléphonie\u00A0: les familles de produits réunies par MEKAZONE.",
-    items: [
-      "Pièces et entretien pour l'automobile",
-      "Équipements et accessoires pour la moto",
-      "Machines d'atelier, outillage et équipements",
-    ],
-    ctaLabel: "Voir la sélection",
-    note: "Boutique en ligne en préparation",
-  },
+/** A. Barre supérieure — mentions descriptives uniquement. */
+export const topBarItems: InfoItem[] = [
+  { icon: "truck", title: "Livraison au Sénégal" },
+  { icon: "shield-check", title: "Boutique en préparation" },
+  { icon: "headset", title: "Service client : bientôt disponible" },
+];
+
+/** D. Bannière hero. */
+export const heroContent = {
+  brandStart: "MEKA",
+  brandEnd: "ZONE",
+  title: "Votre partenaire pièces détachées",
+  universes: ["Automobile", "Moto", "Machines", "Informatique / Téléphonie", "Accessoires"],
+  cta: "Découvrir la boutique",
+  ctaHref: "/#produits",
+  imageAlt: "Voiture de sport rouge dans la pénombre, phares allumés",
 };
+
+/** E. Bandeau de réassurance (sous le hero). */
+export const reassuranceItems: InfoItem[] = [
+  { icon: "truck", title: "Livraison au Sénégal", text: "Zones et tarifs bientôt publiés" },
+  { icon: "shield-check", title: "Paiement", text: "Moyens de paiement à confirmer" },
+  { icon: "headset", title: "Service client", text: "Coordonnées bientôt publiées" },
+  { icon: "check", title: "Produits sélectionnés", text: "Pour l'auto, la moto et la tech" },
+];
+
+/** F. Petite bannière sous la liste des catégories : filtre les pièces automobiles. */
+export const sidebarPromo = {
+  title: "Freinage et roues",
+  text: "Les pièces auto de la sélection.",
+  cta: "Voir les pièces auto",
+  category: "automobile",
+  image: "/images/products/demo/disque-frein.webp",
+};
+
+/** H. Bandeau d'avantages inférieur. */
+export const advantageItems: InfoItem[] = [
+  { icon: "package", title: "6 univers", text: "de l'auto au téléphone" },
+  { icon: "check", title: "Pièces choisies", text: "par univers et par usage" },
+  { icon: "credit-card", title: "Prix en FCFA", text: "affichés clairement" },
+  { icon: "map-pin", title: "Pour le Sénégal", text: "particuliers et garages" },
+];
 
 export const homeCategories: Category[] = [
   { id: "automobile", slug: "automobile", label: "Automobile", icon: "/icons/categories/automobile.svg" },
   { id: "moto", slug: "moto", label: "Moto", icon: "/icons/categories/moto.svg" },
-  { id: "machines", slug: "machines", label: "Machines & équipements", icon: "/icons/categories/machines.svg" },
+  { id: "machines", slug: "machines", label: "Machines et équipements", icon: "/icons/categories/machines.svg" },
   { id: "informatique", slug: "informatique", label: "Informatique", icon: "/icons/categories/informatique.svg" },
   { id: "telephonie", slug: "telephonie", label: "Téléphonie", icon: "/icons/categories/telephonie.svg" },
-  { id: "accessoires", slug: "accessoires", label: "Accessoires & composants", icon: "/icons/categories/accessoires.svg" },
+  { id: "accessoires", slug: "accessoires", label: "Accessoires et composants", icon: "/icons/categories/accessoires.svg" },
 ];
 
-// Visuels de démonstration : les fichiers B5 ne sont pas disponibles dans le dépôt.
-// Le placeholder est utilisé en attendant l'intégration des dérivés B5 (voir réserve D2.4).
-const DEMO_IMAGE = "/images/products/_placeholder/product-placeholder.png";
+// G. Produits populaires — exemples de présentation.
+// Données de démonstration : photos d'illustration libres de droits (voir
+// docs/assets-licences.md), noms génériques et prix fictifs, à remplacer par le
+// catalogue réel après confirmation (cahier § 5).
+function demo(
+  file: string,
+  title: string,
+  category: string,
+  amount: number,
+  imageAlt: string,
+  keywords: string[],
+): Product {
+  return {
+    id: `demo-${file}`,
+    slug: file,
+    title,
+    category,
+    kind: "demo",
+    image: `/images/products/demo/${file}.webp`,
+    imageAlt,
+    keywords,
+    demoPrice: { amount },
+  };
+}
 
 export const homeProducts: Product[] = [
-  {
-    id: "demo-auto-mats",
-    slug: "auto-mats",
-    title: "Tapis de sol automobiles noirs",
-    category: "automobile",
-    kind: "demo",
-    image: DEMO_IMAGE,
-    imageAlt: "Visuel de démonstration — tapis de sol automobiles noirs",
-  },
-  {
-    id: "demo-moto-helmet",
-    slug: "moto-helmet",
-    title: "Casque moto intégral noir mat",
-    category: "moto",
-    kind: "demo",
-    image: DEMO_IMAGE,
-    imageAlt: "Visuel de démonstration — casque moto intégral noir mat",
-  },
-  {
-    id: "demo-cordless-drill",
-    slug: "cordless-drill",
-    title: "Perceuse-visseuse sans fil",
-    category: "machines",
-    kind: "demo",
-    image: DEMO_IMAGE,
-    imageAlt: "Visuel de démonstration — perceuse-visseuse sans fil",
-  },
-  {
-    id: "demo-smartphone",
-    slug: "smartphone",
-    title: "Smartphone générique noir",
-    category: "telephonie",
-    kind: "demo",
-    image: DEMO_IMAGE,
-    imageAlt: "Visuel de démonstration — smartphone générique noir",
-  },
+  demo("disque-frein", "Disque de frein ventilé", "automobile", 45000, "Disque de frein percé et rainuré", ["frein", "freinage", "disque", "voiture"]),
+  demo("roue-alliage", "Roue complète, jante alliage", "automobile", 95000, "Roue avec pneu et jante en alliage à dix branches", ["pneu", "pneumatique", "roue", "jante", "voiture"]),
+  demo("casque-moto", "Casque moto intégral", "moto", 38000, "Casque moto intégral noir, visière ouverte", ["casque", "protection", "équipement", "motard"]),
+  demo("smartphone", "Smartphone pliable", "telephonie", 155000, "Smartphone noir vu de dos", ["téléphone", "smartphone", "android", "mobile"]),
+  demo("coffret-douilles", "Clé à cliquet et douilles", "machines", 28000, "Clé à cliquet, douilles et embouts", ["outil", "outillage", "cliquet", "douille", "atelier"]),
+  demo("cles-mixtes", "Jeu de clés mixtes", "machines", 18000, "Lot de clés mixtes en acier", ["outil", "outillage", "clé", "atelier"]),
+  demo("barrette-memoire", "Barrette mémoire portable", "informatique", 22000, "Barrette de mémoire vive pour ordinateur portable", ["ram", "mémoire", "ordinateur", "pc", "sodimm"]),
+  demo("souris-sans-fil", "Souris sans fil ergonomique", "accessoires", 15000, "Souris d'ordinateur noire ergonomique", ["souris", "ordinateur", "pc", "bureau"]),
 ];
+
+export function getCategoryLabel(slug: string): string {
+  return homeCategories.find((category) => category.slug === slug)?.label ?? slug;
+}

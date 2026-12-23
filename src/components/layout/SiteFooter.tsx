@@ -25,7 +25,7 @@ const linkClassName =
   "inline-flex min-h-11 items-center rounded-sm text-sm text-white/75 transition-[color] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
 const headingClassName =
-  "font-body text-[11px] font-bold uppercase tracking-[0.18em] text-white/60";
+  "font-heading text-base font-bold tracking-normal text-white";
 
 /**
  * Les ancres de la page sont rendues en <a> natif : la navigation par fragment
@@ -100,10 +100,10 @@ export function SiteFooter() {
       {/* Filet de signature bordeaux — décoratif */}
       <div aria-hidden="true" className="h-1 w-full bg-bordeaux" />
 
-      <Container className="py-12 md:py-14 lg:py-16">
-        <div className="grid gap-10 md:grid-cols-2 md:gap-x-8 lg:grid-cols-3 lg:gap-x-10 xl:grid-cols-12">
+      <Container size="wide" className="py-12 md:py-14 lg:py-16">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:gap-x-8 lg:grid-cols-3 lg:gap-x-10 xl:grid-cols-12">
           {/* A. Marque */}
-          <div className="md:col-span-2 lg:col-span-3 xl:col-span-3">
+          <div className="col-span-2 lg:col-span-3 xl:col-span-3">
             <Link
               href="/"
               aria-label="MEKAZONE — Accueil"
@@ -114,8 +114,8 @@ export function SiteFooter() {
                 alt=""
                 width={brand.logo.width}
                 height={brand.logo.height}
-                sizes="(min-width: 768px) 145px, 133px"
-                className="h-11 w-auto max-w-none md:h-12"
+                sizes="200px"
+                className="h-14 w-auto max-w-none md:h-16"
               />
             </Link>
             <p className="mt-5 max-w-xs font-body text-sm leading-relaxed text-white/70">
@@ -152,12 +152,12 @@ export function SiteFooter() {
           {/* D. Livraison — seules les informations confirmées sont affichées */}
           <section
             aria-labelledby="footer-delivery-heading"
-            className="md:col-span-2 xl:col-span-3"
+            className="col-span-2 xl:col-span-3"
           >
             <div className="rounded-lg border border-white/10 bg-gris-fonce p-5">
               <h2
                 id="footer-delivery-heading"
-                className={cn(headingClassName, "text-white/70")}
+                className={headingClassName}
               >
                 {footerDelivery.title}
               </h2>
@@ -194,8 +194,8 @@ export function SiteFooter() {
 
       {/* E. Barre de bas de page */}
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-body text-xs text-white/50">{footerCopyright}</p>
+        <Container size="wide" className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-body text-sm text-white/65">{footerCopyright}</p>
 
           {hasSocials || hasPayments ? (
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">

@@ -14,13 +14,13 @@ type FaqAccordionProps = {
 
 export function FaqAccordion({ items, className }: FaqAccordionProps) {
   return (
-    <div className={cn("space-y-3", className)}>
+    <div className={cn("max-w-3xl divide-y divide-gris-fonce/15 border-y border-gris-fonce/15", className)}>
       {items.map((item, index) => (
         <details
           key={`${item.question}-${index}`}
-          className="group rounded-lg border border-gris-fonce/15 bg-white"
+          className="group"
         >
-          <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 text-left font-heading text-base font-semibold text-noir focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-16 cursor-pointer list-none items-center justify-between gap-4 py-4 text-left font-heading text-lg font-semibold text-noir transition-colors hover:text-bordeaux group-open:text-bordeaux focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux [&::-webkit-details-marker]:hidden">
             <span>{item.question}</span>
             <svg
               aria-hidden="true"
@@ -37,7 +37,7 @@ export function FaqAccordion({ items, className }: FaqAccordionProps) {
               />
             </svg>
           </summary>
-          <div className="px-4 pb-4 text-sm leading-relaxed text-gris-fonce">
+          <div className="max-w-2xl pb-6 text-base leading-relaxed text-gris-fonce">
             {item.answer}
           </div>
         </details>

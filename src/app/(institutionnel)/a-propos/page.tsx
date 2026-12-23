@@ -17,7 +17,6 @@ export default function AProposPage() {
     <>
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "À propos" }]} />
       <PageHeader
-        eyebrow="MEKAZONE"
         title="À propos de MEKAZONE"
         intro="MEKAZONE est une boutique e-commerce mono-vendeur en préparation, consacrée aux pièces détachées, accessoires et équipements pour l’automobile, la moto, les machines, l’informatique et la téléphonie."
       />
@@ -35,7 +34,7 @@ export default function AProposPage() {
           Informatique, Téléphonie, Accessoires et composants.
         </p>
       </Prose>
-      <InfoPanel title="Statut de la boutique" tone="info">
+      <InfoPanel className="mt-10" title="Statut de la boutique" tone="info">
         La boutique en ligne est en cours de préparation. Les informations
         commerciales (coordonnées, livraison, retours, paiements) seront publiées
         au fur et à mesure de leur confirmation.

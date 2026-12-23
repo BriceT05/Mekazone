@@ -17,7 +17,6 @@ export default function ContactPage() {
     <>
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Contact" }]} />
       <PageHeader
-        eyebrow="MEKAZONE"
         title="Contact"
         intro="Le service client de MEKAZONE est en cours de préparation. Les coordonnées de contact officielles ne sont pas encore publiées."
       />

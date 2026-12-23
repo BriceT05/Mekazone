@@ -100,6 +100,24 @@
 | `demo-pneu-01…05` | `images/products/demo/pneu/` | Carte + fiche | — | — | — | — | — | — | — | à rechercher |
 | `demo-smartphone-01…05` | `images/products/demo/smartphone/` | Carte + fiche | — | — | — | — | — | — | — | à rechercher |
 
+### 3.4 bis Refonte de l'accueil — intégration du 2026-12-23
+
+Fiches consultées le 2026-12-23 : toutes marquées « gratuit », aucune Unsplash+. Captures de licence à produire dans `assets-src/licences/`.
+
+| ID | Fichier final | Emplacement | Source | URL | Auteur | Licence | Vérifs / retouches |
+|---|---|---|---|---|---|---|---|
+| `hero-phares` | `images/hero/hero-phares-{on,off}.jpg`, `hero-mobile-{on,off}.jpg` | D — hero | Unsplash | https://unsplash.com/photos/8RBH1GD0VkI | Moses Malik Roldan | Unsplash | fond prolongé en noir ; version « phares éteints » dérivée ; modèle de voiture reconnaissable, marque du pneu à peine lisible |
+| `demo-roue-alliage` | `images/products/demo/roue-alliage.webp` | Carte, page 404 | Unsplash | https://unsplash.com/photos/Y_251QYX55Y | Erik Mclean | Unsplash | détourée ; emblème du moyeu masqué |
+| `demo-casque-moto` | `images/products/demo/casque-moto.webp` | Carte | Unsplash | https://unsplash.com/photos/PbGR0_vlgms | YASH18 | Unsplash | détourée |
+| `demo-smartphone` | `images/products/demo/smartphone.webp` | Carte | Unsplash | https://unsplash.com/photos/6zbamWUdlmI | 2H Media | Unsplash | détourée |
+| `demo-coffret-douilles` | `images/products/demo/coffret-douilles.webp` | Carte | Unsplash | https://unsplash.com/photos/fesy7qfLpts | Barry A | Unsplash | détourée |
+| `demo-cles-mixtes` | `images/products/demo/cles-mixtes.webp` | Carte | Unsplash | https://unsplash.com/photos/_REbQm1Y6A8 | Barry A | Unsplash | détourée |
+| `demo-barrette-memoire` | `images/products/demo/barrette-memoire.webp` | Carte | Unsplash | https://unsplash.com/photos/wtvfu6_d1E4 | William Warby | Unsplash | détourée ; marquages de composants minuscules |
+| `demo-souris-sans-fil` | `images/products/demo/souris-sans-fil.webp` | Carte | Unsplash | https://unsplash.com/photos/PZ71j81GBz8 | Vishruth Harithsa | Unsplash | détourée |
+| `demo-disque-frein` | `images/products/demo/disque-frein.webp` | Carte, bannière latérale | Pexels | https://www.pexels.com/photo/disk-brake-of-wheeled-vehicle-4022543/ | @svjae | Pexels License | détourée |
+
+Police `src/fonts/Archivo-ExpandedItalic-latin.woff2` : Archivo (Omnibus-Type), licence SIL OFL 1.1, via Google Fonts.
+
 ### 3.5 Pages
 
 | ID | Fichier final | Emplacement | Source | URL | Auteur | Licence | Date | Vérifs | Capture | Statut |

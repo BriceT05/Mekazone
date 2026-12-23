@@ -19,7 +19,6 @@ export default function RetoursPage() {
         items={[{ label: "Accueil", href: "/" }, { label: "Retours et remboursements" }]}
       />
       <PageHeader
-        eyebrow="MEKAZONE"
         title="Retours et remboursements"
         intro="La boutique est en préparation. Les conditions de retour, d'échange et de remboursement seront communiquées après validation."
       />

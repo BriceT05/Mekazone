@@ -12,10 +12,17 @@ export type ProductBase = {
   category: string;
   image: string;
   imageAlt?: string;
+  /** Référence ou mots-clés supplémentaires utilisés par la recherche. */
+  keywords?: string[];
 };
 
+/**
+ * Produit de démonstration : prix indicatif clairement signalé comme fictif,
+ * jamais de note, d'avis, de promotion ni de stock (cahier des charges § 5 et § 11).
+ */
 export type DemoProduct = ProductBase & {
   kind: "demo";
+  demoPrice?: Price;
 };
 
 export type RealProduct = ProductBase & {
@@ -29,3 +36,9 @@ export type RealProduct = ProductBase & {
 };
 
 export type Product = DemoProduct | RealProduct;
+
+/** Prix unitaire affichable d'un produit (prix promo, prix réel ou prix démo). */
+export function getUnitPrice(product: Product): Price | undefined {
+  if (product.kind === "real") return product.promoPrice ?? product.price;
+  return product.demoPrice;
+}

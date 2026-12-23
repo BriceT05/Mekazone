@@ -16,7 +16,7 @@ export function InfoPanel({ title, tone = "info", children, className }: InfoPan
   return (
     <aside
       role="note"
-      className={cn("rounded-lg border p-4 md:p-5", toneClasses[tone], className)}
+      className={cn("max-w-3xl rounded-lg border p-5 md:p-6", toneClasses[tone], className)}
     >
       {title ? <p className="mb-2 font-semibold text-noir">{title}</p> : null}
       <div className="text-sm leading-relaxed text-gris-fonce">{children}</div>

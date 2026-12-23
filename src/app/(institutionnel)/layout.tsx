@@ -6,8 +6,8 @@ export default function InstitutionalLayout({
   children: React.ReactNode;
 }) {
   return (
-    <section className="py-10 md:py-14">
-      <Container>{children}</Container>
+    <section className="overflow-x-clip pb-14 md:pb-20">
+      <Container size="wide">{children}</Container>
     </section>
   );
 }
