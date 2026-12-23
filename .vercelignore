@@ -1,7 +1,7 @@
-docs
-assets-src
-supabase
-.claude
+/docs
+/assets-src
+/supabase
+/.claude
 node_modules
 .next
 tsconfig.tsbuildinfo

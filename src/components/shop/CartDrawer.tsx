@@ -8,7 +8,7 @@ import { formatPrice } from "@/lib/format";
 import { getUnitPrice } from "@/types/product";
 import { useShop } from "./ShopProvider";
 
-/** Panier de démonstration : quantités modifiables, sous-total, aucune commande possible. */
+/** Panier : quantités modifiables, sous-total, aucune commande possible. */
 export function CartDrawer() {
   const { cartOpen, setCartOpen } = useShop();
   if (!cartOpen) return null;
@@ -39,8 +39,8 @@ function CartDrawerPanel({ onClose }: { onClose: () => void }) {
             <span className="font-heading text-xl font-bold text-noir">{formatPrice(subtotal)}</span>
           </div>
           <p className="text-xs leading-relaxed text-gris-fonce">
-            Panier de démonstration : les prix sont fictifs et la commande en ligne n&apos;est
-            pas encore ouverte.
+            La commande en ligne n&apos;est pas encore ouverte.
+            {lines.some(({ product }) => product.kind === "demo") ? " Les produits « démo » ont un prix fictif." : null}
           </p>
           <button
             type="button"
@@ -57,7 +57,7 @@ function CartDrawerPanel({ onClose }: { onClose: () => void }) {
           <Image src="/images/illustrations/empty-cart.svg" alt="" width={160} height={160} />
           <p className="mt-4 font-heading text-lg font-bold text-noir">Votre panier est vide</p>
           <p className="mt-1 text-sm text-gris-fonce">
-            Ajoutez des produits de démonstration depuis l&apos;accueil.
+            Ajoutez des produits depuis l&apos;accueil.
           </p>
         </div>
       ) : (
@@ -71,7 +71,8 @@ function CartDrawerPanel({ onClose }: { onClose: () => void }) {
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <p className="text-sm font-semibold leading-snug text-noir">{product.title}</p>
-                  <p className="mt-0.5 text-xs text-gris-fonce">{formatPrice(unit)} · prix démo</p>
+                  <p className="mt-0.5 text-xs text-gris-fonce">{formatPrice(unit)}
+                    {product.kind === "demo" ? " (prix démo)" : null}</p>
                   <div className="mt-auto flex items-center justify-between pt-2">
                     <div className="inline-flex items-center rounded-md border border-gris-fonce/20">
                       <button

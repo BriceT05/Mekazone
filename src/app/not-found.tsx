@@ -1,9 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { SiteShell } from "@/components/layout/SiteShell";
 import { Container } from "@/components/ui/Container";
 
 export default function NotFound() {
   return (
+    <SiteShell>
     <section className="bg-noir py-16 text-white md:py-24">
       <Container size="wide" className="flex flex-col items-center text-center">
         <p
@@ -42,5 +44,6 @@ export default function NotFound() {
         </div>
       </Container>
     </section>
+    </SiteShell>
   );
 }

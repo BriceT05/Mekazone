@@ -1,12 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { BackToTop } from "@/components/layout/BackToTop";
-import { CartDrawer } from "@/components/shop/CartDrawer";
-import { CartToast } from "@/components/shop/CartToast";
-import { ShopProvider } from "@/components/shop/ShopProvider";
 import { getSiteUrl } from "@/lib/site-url";
 
 const archivo = localFont({
@@ -67,22 +61,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${archivo.variable} ${inter.variable} ${archivoWide.variable}`}>
       <body className="min-h-screen bg-white font-body text-noir antialiased">
-        <a
-          href="#contenu"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:text-noir focus:shadow-elevated"
-        >
-          Aller au contenu
-        </a>
-        <ShopProvider>
-          <SiteHeader />
-          <main id="contenu" tabIndex={-1} className="outline-none">
-            {children}
-          </main>
-          <SiteFooter />
-          <CartDrawer />
-          <CartToast />
-          <BackToTop />
-        </ShopProvider>
+        {children}
       </body>
     </html>
   );

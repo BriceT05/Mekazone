@@ -7,10 +7,10 @@ import { Icon } from "@/components/ui/Icon";
 import { normalizeSearch, useShop } from "@/components/shop/ShopProvider";
 import { flyToCart, withViewTransition } from "@/components/shop/motion";
 import { goToProducts, PRODUCTS_ANCHOR_ID } from "@/components/shop/navigation";
-import { getCategoryLabel, homeCategories, homeProducts, sidebarPromo } from "@/data/home";
+import { getCategoryLabel, homeCategories, sidebarPromo } from "@/data/home";
 import { formatPrice } from "@/lib/format";
 import { cn } from "@/lib/cn";
-import { getUnitPrice, type Product } from "@/types/product";
+import { getUnitPrice, isSoldOut, type Product } from "@/types/product";
 
 function useCategorySelection() {
   const { setCategory, setQuery } = useShop();
@@ -121,6 +121,8 @@ function ProductCard({ product }: { product: Product }) {
   const [justAdded, setJustAdded] = useState(0);
   const photoRef = useRef<HTMLDivElement>(null);
   const price = getUnitPrice(product);
+  const promo = product.kind === "real" && product.promoPrice ? product : null;
+  const soldOut = isSoldOut(product);
 
   useEffect(() => {
     if (!justAdded) return;
@@ -145,6 +147,11 @@ function ProductCard({ product }: { product: Product }) {
             Démo
           </span>
         ) : null}
+        {soldOut || promo ? (
+          <span className={cn("absolute right-3 top-3 rounded-sm px-2 py-0.5 text-xs font-bold text-white", soldOut ? "bg-gris-fonce" : "bg-rouge")}>
+            {soldOut ? "Épuisé" : "Promo"}
+          </span>
+        ) : null}
       </div>
       <div className="flex flex-1 flex-col p-3 sm:p-4">
         <h3 className="font-body text-sm font-medium leading-snug tracking-normal text-noir sm:text-[15px]">
@@ -155,10 +162,17 @@ function ProductCard({ product }: { product: Product }) {
             {price ? formatPrice(price.amount) : "Prix à venir"}
           </span>
           {product.kind === "demo" && price ? <span className="text-xs text-gris-fonce">prix démo</span> : null}
+          {promo ? (
+            <s className="text-sm text-gris-fonce">
+              <span className="sr-only">Ancien prix : </span>
+              {formatPrice(promo.price.amount)}
+            </s>
+          ) : null}
         </p>
         <button
           type="button"
-          aria-label={`Ajouter au panier : ${product.title}`}
+          disabled={soldOut}
+          aria-label={soldOut ? `Épuisé : ${product.title}` : `Ajouter au panier : ${product.title}`}
           onClick={() => {
             flyToCart(photoRef.current);
             addToCart(product.id);
@@ -166,11 +180,11 @@ function ProductCard({ product }: { product: Product }) {
           }}
           className={cn(
             "pressable mt-3 inline-flex h-11 w-full items-center justify-center gap-2 rounded-md text-[13px] font-semibold text-white sm:text-sm",
-            justAdded ? "bg-noir" : "bg-bordeaux hover:bg-rouge",
+            soldOut ? "cursor-not-allowed bg-gris-fonce/60" : justAdded ? "bg-noir" : "bg-bordeaux hover:bg-rouge",
           )}
         >
-          <Icon name={justAdded ? "check" : "cart"} className="h-4 w-4 max-[399px]:hidden" />
-          {justAdded ? "Ajouté" : "Ajouter au panier"}
+          {soldOut ? null : <Icon name={justAdded ? "check" : "cart"} className="h-4 w-4 max-[399px]:hidden" />}
+          {soldOut ? "Épuisé" : justAdded ? "Ajouté" : "Ajouter au panier"}
         </button>
       </div>
     </article>
@@ -179,9 +193,9 @@ function ProductCard({ product }: { product: Product }) {
 
 /** G. Produits populaires, filtrés par la recherche et la catégorie choisie. */
 export function PopularProducts() {
-  const { query, category, setQuery, setCategory } = useShop();
+  const { products: allProducts, query, category, setQuery, setCategory } = useShop();
   const q = normalizeSearch(query);
-  const products = homeProducts.filter((product) => {
+  const products = allProducts.filter((product) => {
     if (category && product.category !== category) return false;
     if (!q) return true;
     const haystack = normalizeSearch(
@@ -224,29 +238,35 @@ export function PopularProducts() {
       {products.length > 0 ? (
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
           {products.map((product) => (
-            <li key={product.id} style={{ viewTransitionName: product.id }}>
+            <li key={product.id} style={{ viewTransitionName: `produit-${product.id}` }}>
               <ProductCard product={product} />
             </li>
           ))}
         </ul>
       ) : (
         <div className="rounded-lg bg-gris-clair px-6 py-12 text-center">
-          <p className="font-heading text-xl font-bold text-noir">Aucun produit ne correspond</p>
-          <p className="mx-auto mt-2 max-w-md text-sm text-gris-fonce">
-            Essayez un mot plus court, comme « frein » ou « casque », ou affichez toute la sélection.
+          <p className="font-heading text-xl font-bold text-noir">
+            {filtered ? "Aucun produit ne correspond" : "Les produits arrivent bientôt"}
           </p>
-          <button
+          <p className="mx-auto mt-2 max-w-md text-sm text-gris-fonce">
+            {filtered
+              ? "Essayez un mot plus court ou une autre catégorie, ou affichez toute la sélection."
+              : "La sélection est en cours de préparation."}
+          </p>
+          {filtered ? <button
             type="button"
             onClick={reset}
             className="pressable mt-5 h-11 rounded-full bg-bordeaux px-6 text-sm font-semibold text-white hover:bg-rouge"
           >
             Voir tous les produits
-          </button>
+          </button> : null}
         </div>
       )}
-      <p className="mt-4 text-xs text-gris-fonce">
-        Photos d&apos;illustration et prix de démonstration. Le catalogue réel est en préparation.
-      </p>
+      {allProducts.some((product) => product.kind === "demo") ? (
+        <p className="mt-4 text-xs text-gris-fonce">
+          Les produits marqués « Démo » sont des exemples : photos d&apos;illustration et prix fictifs.
+        </p>
+      ) : null}
     </section>
   );
 }

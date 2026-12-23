@@ -1,5 +1,6 @@
 import type { Category } from "@/types/category";
 import type { Product } from "@/types/product";
+import type { SiteSettings } from "@/types/settings";
 
 // Contenus de la page d'accueil, structurés selon la maquette de référence
 // (cahier des charges « maquette exacte », blocs A à I).
@@ -33,12 +34,15 @@ export type InfoItem = {
   text?: string;
 };
 
-/** A. Barre supérieure — mentions descriptives uniquement. */
-export const topBarItems: InfoItem[] = [
-  { icon: "truck", title: "Livraison au Sénégal" },
-  { icon: "shield-check", title: "Boutique en préparation" },
-  { icon: "headset", title: "Service client : bientôt disponible" },
-];
+/** A. Barre supérieure — le téléphone remplace la mention d'attente dès qu'il est saisi dans l'admin. */
+export function getTopBarItems(settings: SiteSettings): InfoItem[] {
+  const number = settings.phone || settings.whatsapp;
+  return [
+    { icon: "truck", title: "Livraison au Sénégal" },
+    { icon: "shield-check", title: "Boutique en préparation" },
+    { icon: "headset", title: number ? `Service client : ${number}` : "Service client : bientôt disponible" },
+  ];
+}
 
 /** D. Bannière hero. */
 export const heroContent = {
@@ -51,13 +55,33 @@ export const heroContent = {
   imageAlt: "Voiture de sport rouge dans la pénombre, phares allumés",
 };
 
-/** E. Bandeau de réassurance (sous le hero). */
-export const reassuranceItems: InfoItem[] = [
-  { icon: "truck", title: "Livraison au Sénégal", text: "Zones et tarifs bientôt publiés" },
-  { icon: "shield-check", title: "Paiement", text: "Moyens de paiement à confirmer" },
-  { icon: "headset", title: "Service client", text: "Coordonnées bientôt publiées" },
-  { icon: "check", title: "Produits sélectionnés", text: "Pour l'auto, la moto et la tech" },
-];
+/** E. Bandeau de réassurance (sous le hero) : informations réelles si elles sont saisies. */
+export function getReassuranceItems(settings: SiteSettings): InfoItem[] {
+  const zones = settings.delivery_zones.map((zone) => zone.name);
+  return [
+    {
+      icon: "truck",
+      title: "Livraison au Sénégal",
+      text:
+        zones.length === 0
+          ? "Zones et tarifs bientôt publiés"
+          : zones.length > 2
+            ? `${zones.slice(0, 2).join(", ")} et d'autres zones`
+            : zones.join(" et "),
+    },
+    {
+      icon: "shield-check",
+      title: "Paiement",
+      text: settings.payment_methods.join(", ") || "Moyens de paiement à confirmer",
+    },
+    {
+      icon: "headset",
+      title: "Service client",
+      text: settings.phone || settings.whatsapp || settings.email || "Coordonnées bientôt publiées",
+    },
+    { icon: "check", title: "Produits sélectionnés", text: "Pour l'auto, la moto et la tech" },
+  ];
+}
 
 /** F. Petite bannière sous la liste des catégories : filtre les pièces automobiles. */
 export const sidebarPromo = {

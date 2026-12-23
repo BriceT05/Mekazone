@@ -9,12 +9,10 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { homeProducts } from "@/data/home";
-import { getUnitPrice, type Product } from "@/types/product";
+import { getUnitPrice, isSoldOut, type Product } from "@/types/product";
 
-// État partagé de la boutique de démonstration : panier (persisté dans le navigateur),
-// recherche et filtre de catégorie. Aucune donnée n'est envoyée à un serveur et aucune
-// commande ne peut être passée : c'est une démonstration des parcours de la maquette.
+// État partagé de la boutique : produits, panier (persisté dans le navigateur), recherche
+// et filtre de catégorie. Aucune commande ne peut encore être passée.
 
 const STORAGE_KEY = "mekazone-demo-cart";
 const MAX_QUANTITY = 99;
@@ -22,6 +20,7 @@ const MAX_QUANTITY = 99;
 export type CartLine = { product: Product; quantity: number };
 
 type ShopContextValue = {
+  products: Product[];
   lines: CartLine[];
   itemCount: number;
   subtotal: number;
@@ -43,9 +42,7 @@ type ShopContextValue = {
 
 const ShopContext = createContext<ShopContextValue | null>(null);
 
-const productsById = new Map(homeProducts.map((product) => [product.id, product]));
-
-function readStoredCart(): Record<string, number> {
+function readStoredCart(productsById: Map<string, Product>): Record<string, number> {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return {};
@@ -53,8 +50,9 @@ function readStoredCart(): Record<string, number> {
     if (!parsed || typeof parsed !== "object") return {};
     const result: Record<string, number> = {};
     for (const [id, quantity] of Object.entries(parsed)) {
-      // Seuls les produits connus et des quantités entières valides sont conservés.
-      if (productsById.has(id) && Number.isInteger(quantity) && (quantity as number) > 0) {
+      // Seuls les produits encore en vente et des quantités entières valides sont conservés.
+      const product = productsById.get(id);
+      if (product && !isSoldOut(product) && Number.isInteger(quantity) && (quantity as number) > 0) {
         result[id] = Math.min(quantity as number, MAX_QUANTITY);
       }
     }
@@ -64,7 +62,8 @@ function readStoredCart(): Record<string, number> {
   }
 }
 
-export function ShopProvider({ children }: { children: ReactNode }) {
+export function ShopProvider({ products, children }: { products: Product[]; children: ReactNode }) {
+  const productsById = useMemo(() => new Map(products.map((product) => [product.id, product])), [products]);
   const [quantities, setQuantities] = useState<Record<string, number>>({});
   const [hydrated, setHydrated] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -78,9 +77,9 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   // client restent identiques (panier vide), puis le panier stocké est restauré.
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- synchronisation unique avec localStorage
-    setQuantities(readStoredCart());
+    setQuantities(readStoredCart(productsById));
     setHydrated(true);
-  }, []);
+  }, [productsById]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -93,14 +92,14 @@ export function ShopProvider({ children }: { children: ReactNode }) {
 
   const addToCart = useCallback((productId: string) => {
     const product = productsById.get(productId);
-    if (!product) return;
+    if (!product || isSoldOut(product)) return;
     setQuantities((current) => ({
       ...current,
       [productId]: Math.min((current[productId] ?? 0) + 1, MAX_QUANTITY),
     }));
     setAnnouncement(`${product.title} ajouté au panier.`);
     setLastAdded((previous) => ({ product, key: (previous?.key ?? 0) + 1 }));
-  }, []);
+  }, [productsById]);
 
   const setQuantity = useCallback((productId: string, quantity: number) => {
     setQuantities((current) => {
@@ -119,7 +118,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       return next;
     });
     if (product) setAnnouncement(`${product.title} retiré du panier.`);
-  }, []);
+  }, [productsById]);
 
   const value = useMemo<ShopContextValue>(() => {
     const lines: CartLine[] = [];
@@ -133,6 +132,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       0,
     );
     return {
+      products,
       lines,
       itemCount,
       subtotal,
@@ -149,7 +149,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       lastAdded,
       clearLastAdded,
     };
-  }, [quantities, addToCart, setQuantity, removeFromCart, cartOpen, query, category, announcement, lastAdded, clearLastAdded]);
+  }, [products, productsById, quantities, addToCart, setQuantity, removeFromCart, cartOpen, query, category, announcement, lastAdded, clearLastAdded]);
 
   return (
     <ShopContext.Provider value={value}>

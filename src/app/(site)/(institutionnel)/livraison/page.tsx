@@ -5,27 +5,64 @@ import { InfoPanel } from "@/components/content/InfoPanel";
 import { PageHeader } from "@/components/content/PageHeader";
 import { Prose } from "@/components/content/Prose";
 import { RelatedLinks } from "@/components/content/RelatedLinks";
+import { formatPrice } from "@/lib/format";
+import { getShopData } from "@/lib/shop-data";
 
-export const metadata: Metadata = {
-  title: "Livraison",
-  description:
-    "Informations disponibles sur la livraison MEKAZONE. Le Sénégal est le marché visé ; les zones, frais et délais de livraison ne sont pas encore confirmés.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings } = await getShopData();
+  return {
+    title: "Livraison",
+    description: settings.delivery_zones.length
+      ? "Zones, prix et délais de livraison MEKAZONE au Sénégal."
+      : "Livraison MEKAZONE : les zones, frais et délais ne sont pas encore confirmés.",
+  };
+}
 
-export default function LivraisonPage() {
+export default async function LivraisonPage() {
+  const { settings } = await getShopData();
+  const zones = settings.delivery_zones;
   return (
     <>
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "Livraison" }]} />
       <PageHeader
         title="Livraison"
-        intro="La boutique en ligne est en préparation. Les modalités de livraison seront communiquées lorsqu'elles auront été établies."
+        intro={
+          zones.length
+            ? "Où nous livrons, à quel prix et en combien de temps."
+            : "La boutique en ligne est en préparation. Les modalités de livraison seront communiquées lorsqu'elles auront été établies."
+        }
       />
+      {zones.length ? (
+        <table className="mb-8 w-full max-w-3xl border-collapse text-left">
+          <thead>
+            <tr className="border-b-2 border-noir text-sm text-gris-fonce">
+              <th scope="col" className="py-3 pr-3 font-semibold">Zone</th>
+              <th scope="col" className="py-3 pr-3 font-semibold">Prix</th>
+              <th scope="col" className="py-3 font-semibold">Délai</th>
+            </tr>
+          </thead>
+          <tbody>
+            {zones.map((zone, index) => (
+              <tr key={index} className="border-b border-gris-fonce/15">
+                <th scope="row" className="py-4 pr-3 font-semibold text-noir">{zone.name}</th>
+                <td className="py-4 pr-3 font-semibold text-bordeaux">
+                  {zone.price === null ? "Sur demande" : zone.price === 0 ? "Gratuit" : formatPrice(zone.price)}
+                </td>
+                <td className="py-4 text-gris-fonce">{zone.delay || "À confirmer"}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
+      {settings.delivery_note ? (
+        <p className="mb-8 max-w-3xl whitespace-pre-line text-base leading-relaxed text-noir">{settings.delivery_note}</p>
+      ) : null}
       <InfoPanel title="Statut de la boutique" tone="info">
         La boutique en ligne est en cours de préparation. Aucune commande réelle
         ne peut être passée actuellement. Les informations commerciales sont
         publiées au fur et à mesure de leur confirmation.
       </InfoPanel>
-      <Prose className="mt-8">
+      {zones.length ? null : <Prose className="mt-8">
         <h2 className="font-heading text-xl font-bold text-noir md:text-2xl">
           Marché visé
         </h2>
@@ -83,7 +120,7 @@ export default function LivraisonPage() {
           la FAQ répond aux questions disponibles sur la boutique, les produits
           et l&apos;état de préparation.
         </p>
-      </Prose>
+      </Prose>}
       <RelatedLinks
         links={[
           { label: "À propos", href: "/a-propos" },

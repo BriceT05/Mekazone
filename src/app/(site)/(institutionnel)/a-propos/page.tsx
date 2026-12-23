@@ -36,7 +36,7 @@ export default function AProposPage() {
       </Prose>
       <InfoPanel className="mt-10" title="Statut de la boutique" tone="info">
         La boutique en ligne est en cours de préparation. Les informations
-        commerciales (coordonnées, livraison, retours, paiements) seront publiées
+        commerciales (coordonnées, livraison, retours, paiements) sont publiées
         au fur et à mesure de leur confirmation.
       </InfoPanel>
       <RelatedLinks

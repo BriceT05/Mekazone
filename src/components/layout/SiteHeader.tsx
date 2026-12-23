@@ -11,7 +11,7 @@ import { useShop } from "@/components/shop/ShopProvider";
 import { CategoryMenu } from "./CategoryMenu";
 import { HeaderSearch } from "./HeaderSearch";
 import { brand } from "@/data/site";
-import { topBarItems } from "@/data/home";
+import type { InfoItem } from "@/data/home";
 import { cn } from "@/lib/cn";
 
 // `wideOnly` : masqué entre 768 et 1279 px, où la barre manque de place (le menu mobile garde tout).
@@ -63,7 +63,7 @@ function CartButton({ className }: { className?: string }) {
   );
 }
 
-export function SiteHeader() {
+export function SiteHeader({ topBarItems }: { topBarItems: InfoItem[] }) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);

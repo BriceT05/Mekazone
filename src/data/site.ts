@@ -1,25 +1,11 @@
 import { homeCategories } from "@/data/home";
 
-// Contenu du Footer. Toutes les informations commerciales vérifiables vivent ici :
-// les zones sans donnée confirmée restent vides et ne sont pas rendues (D2.7 § 5).
-// Aucune coordonnée, aucun réseau social, aucun prestataire de paiement n'est inventé.
+// Contenu fixe du Footer. Coordonnées, réseaux, livraison et paiements viennent de l'admin
+// (site_settings) : une information non saisie n'est pas affichée.
 
 export type FooterLink = {
   label: string;
   href: string;
-};
-
-export type SocialLink = {
-  label: string;
-  href: string;
-};
-
-/** Champs tous optionnels : un champ absent supprime la ligne correspondante. */
-export type SiteContact = {
-  email?: string;
-  phone?: string;
-  whatsapp?: string;
-  addressLines?: string[];
 };
 
 export const brand = {
@@ -66,13 +52,3 @@ export const footerDelivery = {
 export const footerCopyright = "© 2026 MEKAZONE";
 
 export const footerContactSectionLabel = "Contact";
-
-// Zones masquées tant qu'aucune donnée confirmée n'existe (D4 / D5) :
-// vides, elles ne produisent aucun élément dans le DOM.
-export const siteContact: SiteContact = {};
-export const footerSocialLinks: SocialLink[] = [];
-export const footerPaymentLabels: string[] = [];
-
-export const hasContactInfo = Object.values(siteContact).some((value) =>
-  Array.isArray(value) ? value.length > 0 : Boolean(value),
-);

@@ -4,17 +4,14 @@ import { Container } from "@/components/ui/Container";
 import { cn } from "@/lib/cn";
 import { getPublishedSlugs } from "@/data/institutional";
 import type { InstitutionalSlug } from "@/types/institutional";
+import { hasContact, telHref, whatsappHref, type SiteSettings } from "@/types/settings";
 import {
   brand,
   footerCategoryLinks,
   footerContactSectionLabel,
   footerCopyright,
   footerDelivery,
-  footerPaymentLabels,
   footerShopLinks,
-  footerSocialLinks,
-  hasContactInfo,
-  siteContact,
   type FooterLink,
 } from "@/data/site";
 
@@ -75,7 +72,14 @@ function FooterColumn({
   );
 }
 
-export function SiteFooter() {
+export function SiteFooter({ settings }: { settings: SiteSettings }) {
+  const footerSocialLinks = [
+    { label: "Facebook", href: settings.facebook },
+    { label: "Instagram", href: settings.instagram },
+    { label: "TikTok", href: settings.tiktok },
+  ].filter((link) => link.href);
+  const footerPaymentLabels = settings.payment_methods;
+  const zones = settings.delivery_zones.map((zone) => zone.name).join(", ");
   const hasSocials = footerSocialLinks.length > 0;
   const hasPayments = footerPaymentLabels.length > 0;
 
@@ -162,7 +166,7 @@ export function SiteFooter() {
                 {footerDelivery.title}
               </h2>
               <p className="mt-3 font-body text-sm font-semibold text-white">
-                {footerDelivery.note}
+                {zones || footerDelivery.note}
               </p>
               <p className="mt-1.5 font-body text-sm leading-relaxed text-white/70">
                 {footerDelivery.status}
@@ -170,8 +174,8 @@ export function SiteFooter() {
             </div>
           </section>
 
-          {/* Contact — masqué tant qu'aucune coordonnée n'est confirmée */}
-          {hasContactInfo ? (
+          {/* Contact — masqué tant qu'aucune coordonnée n'est saisie */}
+          {hasContact(settings) ? (
             <section
               aria-labelledby="footer-contact-heading"
               className="md:col-span-2 xl:col-span-4"
@@ -180,12 +184,21 @@ export function SiteFooter() {
                 {footerContactSectionLabel}
               </h2>
               <ul className="mt-3 space-y-1 font-body text-sm text-white/75">
-                {siteContact.phone ? <li>{siteContact.phone}</li> : null}
-                {siteContact.email ? <li>{siteContact.email}</li> : null}
-                {siteContact.whatsapp ? <li>{siteContact.whatsapp}</li> : null}
-                {siteContact.addressLines?.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
+                {settings.phone ? (
+                  <li><a href={telHref(settings.phone)} className={linkClassName}>Téléphone : {settings.phone}</a></li>
+                ) : null}
+                {settings.whatsapp ? (
+                  <li>
+                    <a href={whatsappHref(settings.whatsapp)} target="_blank" rel="noopener noreferrer" className={linkClassName}>
+                      WhatsApp : {settings.whatsapp}
+                    </a>
+                  </li>
+                ) : null}
+                {settings.email ? (
+                  <li><a href={`mailto:${settings.email}`} className={linkClassName}>{settings.email}</a></li>
+                ) : null}
+                {settings.address ? <li>{settings.address}</li> : null}
+                {settings.hours ? <li>{settings.hours}</li> : null}
               </ul>
             </section>
           ) : null}

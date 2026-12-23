@@ -6,6 +6,8 @@ import { FaqAccordion } from "@/components/content/FaqAccordion";
 import { InfoPanel } from "@/components/content/InfoPanel";
 import { PageHeader } from "@/components/content/PageHeader";
 import { RelatedLinks } from "@/components/content/RelatedLinks";
+import { getShopData, type ShopData } from "@/lib/shop-data";
+import { hasContact } from "@/types/settings";
 
 export const metadata: Metadata = {
   title: "FAQ",
@@ -13,7 +15,13 @@ export const metadata: Metadata = {
     "Retrouvez les informations disponibles sur MEKAZONE, ses univers de produits et l'état de préparation de sa boutique en ligne au Sénégal.",
 };
 
-const faqGroups = [
+const linkClass =
+  "font-medium text-bordeaux underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bordeaux";
+
+/** Les réponses suivent ce qui est saisi dans l'admin (produits, livraison, paiements, contact). */
+const getFaqGroups = ({ products, settings }: ShopData) => {
+  const hasRealProducts = products.some((product) => product.kind === "real");
+  return [
   {
     title: "MEKAZONE et la boutique",
     items: [
@@ -79,7 +87,9 @@ const faqGroups = [
       },
       {
         question: "Les produits affichés sont-ils déjà en vente ?",
-        answer: (
+        answer: hasRealProducts ? (
+          <p>La sélection est affichée avec ses prix, mais la commande en ligne n&apos;est pas encore ouverte. Les produits marqués « Démo » sont des exemples.</p>
+        ) : (
           <p>
             Non. Les visuels et références affichés sont des exemples de
             présentation. La publication réelle dépend de la confirmation du
@@ -89,7 +99,9 @@ const faqGroups = [
       },
       {
         question: "Les prix affichés sont-ils définitifs ?",
-        answer: (
+        answer: hasRealProducts ? (
+          <p>Les prix affichés sont ceux de la boutique, en FCFA, et peuvent évoluer. Seuls les produits marqués « Démo » ont un prix fictif.</p>
+        ) : (
           <p>
             Aucun prix réel n&apos;est publié à ce stade. Les produits présentés
             sont des exemples de présentation.
@@ -98,7 +110,9 @@ const faqGroups = [
       },
       {
         question: "Les produits présentés sont-ils disponibles en stock ?",
-        answer: (
+        answer: hasRealProducts ? (
+          <p>Un produit qui n&apos;est plus disponible est marqué « Épuisé ». Les produits marqués « Démo » sont des exemples.</p>
+        ) : (
           <p>
             Aucun stock n&apos;est confirmé à ce jour. Les produits présentés sont
             des exemples de présentation.
@@ -139,7 +153,12 @@ const faqGroups = [
       },
       {
         question: "Quels moyens de paiement sont acceptés ?",
-        answer: (
+        answer: settings.payment_methods.length > 0 ? (
+          <>
+            <p>Moyens de paiement acceptés : {settings.payment_methods.join(", ")}.</p>
+            {settings.payment_note ? <p className="mt-3 whitespace-pre-line">{settings.payment_note}</p> : null}
+          </>
+        ) : (
           <p>
             Aucun moyen de paiement n&apos;est actuellement confirmé ni annoncé
             comme disponible. Le cahier des charges prévoit l&apos;étude de Wave,
@@ -150,7 +169,9 @@ const faqGroups = [
       },
       {
         question: "MEKAZONE livre-t-il déjà ?",
-        answer: (
+        answer: settings.delivery_zones.length > 0 ? (
+          <p>Zones de livraison : {settings.delivery_zones.map((zone) => zone.name).join(", ")}. La commande en ligne n&apos;est pas encore ouverte.</p>
+        ) : (
           <p>
             Le Sénégal est le marché visé. Les zones de livraison précises, les
             frais et les délais ne sont pas encore confirmés, et aucune
@@ -160,7 +181,9 @@ const faqGroups = [
       },
       {
         question: "Quels sont les frais et délais de livraison ?",
-        answer: (
+        answer: settings.delivery_zones.length > 0 ? (
+          <p>Ils dépendent de votre zone. Le détail est sur la page <Link href="/livraison" className={linkClass}>Livraison</Link>.</p>
+        ) : (
           <p>
             Aucun frais ni délai de livraison n&apos;est confirmé à ce jour. Les
             modalités applicables seront communiquées lorsqu&apos;elles auront été
@@ -207,7 +230,9 @@ const faqGroups = [
     items: [
       {
         question: "Comment contacter MEKAZONE ?",
-        answer: (
+        answer: hasContact(settings) ? (
+          <p>Toutes les coordonnées sont sur la page <Link href="/contact" className={linkClass}>Contact</Link>.</p>
+        ) : (
           <p>
             Aucune coordonnée n&apos;est confirmée à ce jour. Les informations de
             contact seront publiées après confirmation.
@@ -235,9 +260,11 @@ const faqGroups = [
       },
     ],
   },
-];
+  ];
+};
 
-export default function FaqPage() {
+export default async function FaqPage() {
+  const faqGroups = getFaqGroups(await getShopData());
   return (
     <>
       <Breadcrumb items={[{ label: "Accueil", href: "/" }, { label: "FAQ" }]} />

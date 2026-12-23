@@ -42,3 +42,7 @@ export function getUnitPrice(product: Product): Price | undefined {
   if (product.kind === "real") return product.promoPrice ?? product.price;
   return product.demoPrice;
 }
+
+export function isSoldOut(product: Product): boolean {
+  return product.kind === "real" && product.availability === "out_of_stock";
+}

@@ -2,7 +2,8 @@ import { CategorySidebar, PopularProducts, SidebarPromo } from "@/components/hom
 import { Hero } from "@/components/home/Hero";
 import { Container } from "@/components/ui/Container";
 import { Icon } from "@/components/ui/Icon";
-import { advantageItems, reassuranceItems, type InfoItem } from "@/data/home";
+import { advantageItems, getReassuranceItems, type InfoItem } from "@/data/home";
+import { getShopData } from "@/lib/shop-data";
 import { cn } from "@/lib/cn";
 
 function InfoStrip({ items, className }: { items: InfoItem[]; className?: string }) {
@@ -24,7 +25,8 @@ function InfoStrip({ items, className }: { items: InfoItem[]; className?: string
   );
 }
 
-export default function Home() {
+export default async function Home() {
+  const { settings } = await getShopData();
   return (
     <>
       <Hero />
@@ -35,7 +37,7 @@ export default function Home() {
           aria-label="Informations boutique"
           className="rounded-xl bg-gris-fonce px-2 py-5 shadow-elevated ring-1 ring-white/10 lg:py-6"
         >
-          <InfoStrip items={reassuranceItems} />
+          <InfoStrip items={getReassuranceItems(settings)} />
         </section>
       </Container>
 
