@@ -82,10 +82,8 @@ export function CategoryMenu() {
                     preview === category.slug && "lg:bg-gris-clair",
                   )}
                 >
-                  {category.icon ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img src={category.icon} alt="" className="h-6 w-6" />
-                  ) : null}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={category.icon} alt="" className="h-6 w-6" />
                   {category.label}
                 </button>
               </li>
@@ -103,7 +101,7 @@ export function CategoryMenu() {
           <div aria-hidden="true" className="relative hidden flex-1 bg-noir lg:block">
             <Image
               key={preview}
-              src={`/images/categories/${preview}-800x600.jpg`}
+              src={homeCategories.find((category) => category.slug === preview)?.image ?? homeCategories[0].image}
               alt=""
               fill
               sizes="360px"

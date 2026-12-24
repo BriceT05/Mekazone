@@ -33,15 +33,15 @@ const siteUrl = getSiteUrl();
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : undefined,
   title: {
-    default: "MEKAZONE — Pièces auto, moto et tech",
+    default: "MEKAZONE — Auto, moto, électronique et quincaillerie",
     template: "%s — MEKAZONE",
   },
   description:
-    "MEKAZONE : pièces, accessoires et équipements pour l'automobile, la moto et la tech.",
+    "MEKAZONE : pièces et accessoires pour l'auto et la moto, électronique et quincaillerie.",
   openGraph: {
-    title: "MEKAZONE — Pièces auto, moto et tech",
+    title: "MEKAZONE — Auto, moto, électronique et quincaillerie",
     description:
-      "MEKAZONE : pièces, accessoires et équipements pour l'automobile, la moto et la tech.",
+      "MEKAZONE : pièces et accessoires pour l'auto et la moto, électronique et quincaillerie.",
     siteName: "MEKAZONE",
     type: "website",
     locale: "fr_SN",

@@ -33,9 +33,8 @@ const getFaqGroups = ({ products, settings }: ShopData) => {
           <>
             <p>
               MEKAZONE est une boutique e-commerce mono-vendeur
-              consacrée aux pièces détachées, accessoires et équipements pour
-              l&apos;automobile, la moto, les machines, l&apos;informatique et la
-              téléphonie.
+              consacrée aux pièces et accessoires pour l&apos;auto et la moto, à
+              l&apos;électronique et à la quincaillerie.
             </p>
             <p className="mt-3">
               Le positionnement présenté est celui de pièces, accessoires et
@@ -86,8 +85,8 @@ const getFaqGroups = ({ products, settings }: ShopData) => {
         question: "Quels univers de produits sont prévus ?",
         answer: (
           <p>
-            Les univers prévus sont : Automobile, Moto, Machines et équipements,
-            Informatique, Téléphonie, Accessoires et composants.
+            Les univers prévus sont : Automobile, Moto, Électronique,
+            Accessoires et composants, Quincaillerie.
           </p>
         ),
       },

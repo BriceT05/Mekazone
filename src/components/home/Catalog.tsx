@@ -41,7 +41,7 @@ export function CategorySidebar() {
         {homeCategories.map((item) => {
           const active = category === item.slug;
           return (
-            <li key={item.slug}>
+            <li key={item.slug} className="max-lg:last:odd:col-span-2">
               <button
                 id={`category-${item.slug}`}
                 type="button"
@@ -52,10 +52,8 @@ export function CategorySidebar() {
                   active ? "bg-noir font-semibold text-white" : "text-noir hover:bg-gris-clair",
                 )}
               >
-                {item.icon ? (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={item.icon} alt="" className={cn("h-6 w-6 shrink-0", active && "invert")} />
-                ) : null}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={item.icon} alt="" className={cn("h-6 w-6 shrink-0", active && "invert")} />
                 <span className="flex-1">{item.label}</span>
                 <Icon
                   name={active ? "close" : "chevron-down"}

@@ -187,7 +187,7 @@ export function ProductForm({ product }: { product?: AdminProduct }) {
 
         <fieldset aria-describedby={categoryErrorId}>
           <legend className="text-lg font-semibold text-noir">Catégorie</legend>
-          <div className="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className="mt-2 grid gap-3 sm:grid-cols-2">
             {homeCategories.map((item) => (
               <label
                 key={item.slug}
@@ -196,7 +196,10 @@ export function ProductForm({ product }: { product?: AdminProduct }) {
                 <input type="radio" name="category" value={item.slug} defaultChecked={product?.category === item.slug} className="sr-only" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={item.icon} alt="" className="h-7 w-7 shrink-0" />
-                {item.label}
+                <span>
+                  {item.label}
+                  {item.hint ? <span className="mt-0.5 block text-sm font-normal text-gris-fonce">{item.hint}</span> : null}
+                </span>
               </label>
             ))}
           </div>

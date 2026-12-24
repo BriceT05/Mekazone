@@ -49,7 +49,7 @@ export const heroContent = {
   brandStart: "MEKA",
   brandEnd: "ZONE",
   title: "Votre partenaire pièces détachées",
-  universes: ["Automobile", "Moto", "Machines", "Informatique / Téléphonie", "Accessoires"],
+  universes: ["Automobile", "Moto", "Électronique", "Accessoires", "Quincaillerie"],
   cta: "Découvrir la boutique",
   ctaHref: "/#produits",
   imageAlt: "Voiture de sport rouge dans la pénombre, phares allumés",
@@ -94,19 +94,47 @@ export const sidebarPromo = {
 
 /** H. Bandeau d'avantages inférieur. */
 export const advantageItems: InfoItem[] = [
-  { icon: "package", title: "6 univers", text: "de l'auto au téléphone" },
+  { icon: "package", title: "5 univers", text: "de l'auto à la quincaillerie" },
   { icon: "check", title: "Pièces choisies", text: "par univers et par usage" },
   { icon: "credit-card", title: "Prix en FCFA", text: "affichés clairement" },
   { icon: "map-pin", title: "Pour le Sénégal", text: "particuliers et garages" },
 ];
 
+/** Les 5 catégories fixées par le project owner. Les slugs sont aussi contrôlés en base (products.category). */
 export const homeCategories: Category[] = [
-  { id: "automobile", slug: "automobile", label: "Automobile", icon: "/icons/categories/automobile.svg" },
-  { id: "moto", slug: "moto", label: "Moto", icon: "/icons/categories/moto.svg" },
-  { id: "machines", slug: "machines", label: "Machines et équipements", icon: "/icons/categories/machines.svg" },
-  { id: "informatique", slug: "informatique", label: "Informatique", icon: "/icons/categories/informatique.svg" },
-  { id: "telephonie", slug: "telephonie", label: "Téléphonie", icon: "/icons/categories/telephonie.svg" },
-  { id: "accessoires", slug: "accessoires", label: "Accessoires et composants", icon: "/icons/categories/accessoires.svg" },
+  {
+    slug: "automobile",
+    label: "Automobile",
+    icon: "/icons/categories/automobile.svg",
+    image: "/images/categories/automobile-800x600.jpg",
+  },
+  {
+    slug: "moto",
+    label: "Moto",
+    icon: "/icons/categories/moto.svg",
+    image: "/images/categories/moto-800x600.jpg",
+  },
+  {
+    slug: "electronique",
+    label: "Électronique",
+    hint: "Téléphone, tablette, ordinateur, frigo…",
+    icon: "/icons/categories/electronique.svg",
+    image: "/images/categories/electronique-800x600.jpg",
+  },
+  {
+    slug: "accessoires",
+    label: "Accessoires et composants",
+    hint: "Chargeur, fil…",
+    icon: "/icons/categories/accessoires.svg",
+    image: "/images/categories/composants-800x600.jpg",
+  },
+  {
+    slug: "quincaillerie",
+    label: "Quincaillerie",
+    hint: "Tout ce que vend une quincaillerie",
+    icon: "/icons/categories/quincaillerie.svg",
+    image: "/images/categories/quincaillerie-800x600.jpg",
+  },
 ];
 
 // G. Produits populaires — exemples de présentation.
@@ -138,10 +166,10 @@ export const homeProducts: Product[] = [
   demo("disque-frein", "Disque de frein ventilé", "automobile", 45000, "Disque de frein percé et rainuré", ["frein", "freinage", "disque", "voiture"]),
   demo("roue-alliage", "Roue complète, jante alliage", "automobile", 95000, "Roue avec pneu et jante en alliage à dix branches", ["pneu", "pneumatique", "roue", "jante", "voiture"]),
   demo("casque-moto", "Casque moto intégral", "moto", 38000, "Casque moto intégral noir, visière ouverte", ["casque", "protection", "équipement", "motard"]),
-  demo("smartphone", "Smartphone pliable", "telephonie", 155000, "Smartphone noir vu de dos", ["téléphone", "smartphone", "android", "mobile"]),
-  demo("coffret-douilles", "Clé à cliquet et douilles", "machines", 28000, "Clé à cliquet, douilles et embouts", ["outil", "outillage", "cliquet", "douille", "atelier"]),
-  demo("cles-mixtes", "Jeu de clés mixtes", "machines", 18000, "Lot de clés mixtes en acier", ["outil", "outillage", "clé", "atelier"]),
-  demo("barrette-memoire", "Barrette mémoire portable", "informatique", 22000, "Barrette de mémoire vive pour ordinateur portable", ["ram", "mémoire", "ordinateur", "pc", "sodimm"]),
+  demo("smartphone", "Smartphone pliable", "electronique", 155000, "Smartphone noir vu de dos", ["téléphone", "smartphone", "android", "mobile"]),
+  demo("coffret-douilles", "Clé à cliquet et douilles", "quincaillerie", 28000, "Clé à cliquet, douilles et embouts", ["outil", "outillage", "cliquet", "douille", "atelier"]),
+  demo("cles-mixtes", "Jeu de clés mixtes", "quincaillerie", 18000, "Lot de clés mixtes en acier", ["outil", "outillage", "clé", "atelier"]),
+  demo("barrette-memoire", "Barrette mémoire portable", "accessoires", 22000, "Barrette de mémoire vive pour ordinateur portable", ["ram", "mémoire", "ordinateur", "pc", "sodimm"]),
   demo("souris-sans-fil", "Souris sans fil ergonomique", "accessoires", 15000, "Souris d'ordinateur noire ergonomique", ["souris", "ordinateur", "pc", "bureau"]),
 ];
 

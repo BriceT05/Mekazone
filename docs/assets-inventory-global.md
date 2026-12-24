@@ -16,7 +16,7 @@
 | icon-512 | `public/brand/icon-512.png` | PNG | 512×512 | Interne | produit |
 | apple-touch-icon | `public/brand/apple-touch-icon.png` | PNG | 180×180 | Interne | produit |
 | icônes UI (25) | `public/icons/ui/*.svg` | SVG | 24×24 | Interne | produit |
-| icônes catégories (6) | `public/icons/categories/*.svg` | SVG | 24×24 | Interne | produit |
+| icônes catégories (5) | `public/icons/categories/*.svg` | SVG | 24×24 | Interne | produit |
 | illustrations (4) | `public/images/illustrations/*.svg` | SVG | 480×360 | Interne | produit |
 | placeholder produit | `public/images/products/_placeholder/*` | SVG/PNG | 1200×1200 | Interne | produit |
 | OG default | `public/og/og-default.png` | PNG | 1200×630 | Interne | produit |
@@ -68,10 +68,9 @@ Note : périmètre validé = quatre photos principales, une par produit. Les vue
 |---|---|---|---|---|---|---|
 | cat-automobile | `public/images/categories/automobile-800x600.jpg`, `automobile-240x240.jpg` | produit | JPEG progressif | 800×600 et 240×240 | Unsplash — Joshua Aragon — 6000×3376 | intégré — capture de licence manquante |
 | cat-moto | `public/images/categories/moto-800x600.jpg`, `moto-240x240.jpg` | produit | JPEG progressif | 800×600 et 240×240 | Unsplash — LouisMoto — 6000×3376 | intégré — capture de licence manquante |
-| cat-machines | `public/images/categories/machines-800x600.jpg`, `machines-240x240.jpg` | produit | JPEG progressif | 800×600 et 240×240 | Unsplash — nik biziuk — 6000×4000 | intégré — capture de licence manquante |
-| cat-informatique | `public/images/categories/informatique-800x600.jpg`, `informatique-240x240.jpg` | produit | JPEG progressif | 800×600 et 240×240 | Unsplash — Brian Kostiuk — 6028×4012 | intégré — capture de licence manquante |
-| cat-telephonie | `public/images/categories/telephonie-800x600.jpg`, `telephonie-240x240.jpg` | produit | JPEG progressif | 800×600 et 240×240 | Unsplash — Matt Wojtaś — 5633×3912 | intégré — capture de licence manquante |
-| cat-accessoires | `public/images/categories/accessoires-800x600.jpg`, `accessoires-240x240.jpg` | produit | JPEG progressif | 800×600 et 240×240 | Unsplash — Raindrops Photography — 3900×2550 | intégré — capture de licence manquante |
+| cat-accessoires | `public/images/categories/composants-800x600.jpg`, `composants-240x240.jpg` | produit | JPEG progressif | 800×600 et 240×240 | Unsplash — Brian Kostiuk — 6028×4012 | intégré — capture de licence manquante |
+| cat-electronique | `public/images/categories/electronique-800x600.jpg`, `electronique-240x240.jpg` | produit | JPEG progressif | 800×600 et 240×240 | Unsplash — Matt Wojtaś — 5633×3912 | intégré — capture de licence manquante |
+| cat-quincaillerie | `public/images/categories/quincaillerie-800x600.jpg`, `quincaillerie-240x240.jpg` | produit | JPEG progressif | 800×600 et 240×240 | Unsplash — Raindrops Photography — 3900×2550 | intégré — capture de licence manquante |
 
 Distinct des six en-têtes de catégories B4. **Date d'intégration :** 2026-11-25 (copie dans `public/`). **Vérification de la source :** non datée — le 25 novembre 2026 n'est pas une date de vérification Unsplash. Note : les chemins réels utilisent les slugs `machines` et `accessoires` (et non `machines-equipements` / `accessoires-composants`). Captures de licence : non produites (répertoire `assets-src/licences/` absent) ; aucune capture n'est revendiquée.
 

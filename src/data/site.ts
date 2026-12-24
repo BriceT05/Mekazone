@@ -21,7 +21,7 @@ export const brand = {
     // aucun slogan n'est ajouté ici.
   },
   description:
-    "Pièces, accessoires et équipements sélectionnés pour l'automobile, la moto, les machines, l'informatique et la téléphonie.",
+    "Pièces, accessoires et équipements pour l'auto et la moto, électronique et quincaillerie.",
 };
 
 export const footerShopLinks: FooterLink[] = [
@@ -33,7 +33,6 @@ export const footerShopLinks: FooterLink[] = [
 // Libellés courts du Footer ; les hrefs sont dérivés des catégories réelles
 // (mêmes ancres que le Header) pour qu'ils ne puissent pas diverger.
 const footerCategoryLabels: Record<string, string> = {
-  machines: "Machines",
   accessoires: "Accessoires",
 };
 
