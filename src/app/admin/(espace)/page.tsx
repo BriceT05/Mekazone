@@ -46,6 +46,21 @@ export default async function AdminProductsPage({ searchParams }: PageProps<"/ad
         </Link>
       </div>
       <ProductList products={products} />
+      {products.length > 0 ? (
+        <section aria-labelledby="backup" className="mt-10 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-5 ring-1 ring-gris-fonce/15">
+          <div className="max-w-lg">
+            <h2 id="backup" className="text-xl">Sauvegarde</h2>
+            <p className="mt-1 text-base text-gris-fonce">
+              Une copie de tous vos produits avec leurs photos. Gardez-la sur votre ordinateur, et refaites-la après
+              chaque changement important.
+            </p>
+          </div>
+          {/* Lien natif : c'est un fichier à télécharger, pas une page. */}
+          <a href="/admin/sauvegarde" className="pressable inline-flex min-h-14 w-full items-center justify-center rounded-lg bg-noir px-6 text-lg font-semibold text-white hover:bg-gris-fonce sm:w-auto">
+            Télécharger mes produits
+          </a>
+        </section>
+      ) : null}
     </>
   );
 }
