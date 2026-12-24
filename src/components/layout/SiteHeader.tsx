@@ -12,25 +12,25 @@ import { CategoryMenu } from "./CategoryMenu";
 import { HeaderSearch } from "./HeaderSearch";
 import { brand } from "@/data/site";
 import type { InfoItem } from "@/data/home";
+import { SHOP_PATH } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
 // `wideOnly` : masqué entre 768 et 1279 px, où la barre manque de place (le menu mobile garde tout).
-type NavItem = { label: string; href?: string; soon?: boolean; wideOnly?: boolean };
+type NavItem = { label: string; href: string; wideOnly?: boolean };
 
-// C. Menu de navigation (ordre de la maquette). « Boutique » n'existe pas encore :
-// l'entrée est affichée comme indisponible plutôt que de mener à une 404.
+// C. Menu de navigation (ordre de la maquette).
 const navItems: NavItem[] = [
   { label: "Accueil", href: "/" },
-  { label: "Boutique", soon: true, wideOnly: true },
+  { label: "Boutique", href: SHOP_PATH },
   { label: "Catégories", href: "/#categories", wideOnly: true },
-  { label: "À propos", href: "/a-propos" },
+  { label: "À propos", href: "/a-propos", wideOnly: true },
   { label: "FAQ", href: "/faq" },
   { label: "Livraison", href: "/livraison" },
   { label: "Contact", href: "/contact" },
 ];
 
-function isActive(pathname: string, href?: string) {
-  if (!href || href.includes("#")) return false;
+function isActive(pathname: string, href: string) {
+  if (href.includes("#")) return false;
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
@@ -164,30 +164,20 @@ export function SiteHeader({ topBarItems }: { topBarItems: InfoItem[] }) {
               const active = isActive(pathname, item.href);
               return (
                 <li key={item.label} className={cn("whitespace-nowrap", item.wideOnly ? "hidden xl:flex" : "flex")}>
-                  {item.href ? (
-                    <Link
-                      href={item.href}
-                      aria-current={active ? "page" : undefined}
-                      className={cn(
-                        "relative inline-flex items-center px-2 transition-colors hover:text-white lg:px-3",
-                        active ? "text-white" : "text-white/80",
-                        "after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:origin-left after:bg-[#e0324c] after:transition-transform after:duration-300 after:ease-out-strong motion-reduce:after:transition-none lg:after:inset-x-3",
-                        active
-                          ? "after:scale-x-100 after:shadow-[0_-2px_14px_1px_#b5122b]"
-                          : "after:scale-x-0 hover:after:scale-x-100",
-                      )}
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <span
-                      className="inline-flex cursor-not-allowed items-center gap-1.5 px-2 text-white/65 lg:px-3"
-                      title="Bientôt disponible"
-                    >
-                      {item.label}
-                      <span className="sr-only"> (bientôt disponible)</span>
-                    </span>
-                  )}
+                  <Link
+                    href={item.href}
+                    aria-current={active ? "page" : undefined}
+                    className={cn(
+                      "relative inline-flex items-center px-2 transition-colors hover:text-white lg:px-3",
+                      active ? "text-white" : "text-white/80",
+                      "after:absolute after:inset-x-2 after:bottom-0 after:h-[3px] after:origin-left after:bg-[#e0324c] after:transition-transform after:duration-300 after:ease-out-strong motion-reduce:after:transition-none lg:after:inset-x-3",
+                      active
+                        ? "after:scale-x-100 after:shadow-[0_-2px_14px_1px_#b5122b]"
+                        : "after:scale-x-0 hover:after:scale-x-100",
+                    )}
+                  >
+                    {item.label}
+                  </Link>
                 </li>
               );
             })}
@@ -208,21 +198,14 @@ export function SiteHeader({ topBarItems }: { topBarItems: InfoItem[] }) {
             <ul className="flex flex-col">
               {navItems.map((item) => (
                 <li key={item.label}>
-                  {item.href ? (
-                    <Link
-                      href={item.href}
-                      onClick={closeMenu}
-                      aria-current={isActive(pathname, item.href) ? "page" : undefined}
-                      className="flex min-h-12 items-center rounded-md px-3 text-base font-medium text-noir hover:bg-gris-clair aria-[current=page]:text-bordeaux"
-                    >
-                      {item.label}
-                    </Link>
-                  ) : (
-                    <span className="flex min-h-12 items-center justify-between px-3 text-base text-gris-fonce">
-                      {item.label}
-                      <span className="text-sm">bientôt</span>
-                    </span>
-                  )}
+                  <Link
+                    href={item.href}
+                    onClick={closeMenu}
+                    aria-current={isActive(pathname, item.href) ? "page" : undefined}
+                    className="flex min-h-12 items-center rounded-md px-3 text-base font-medium text-noir hover:bg-gris-clair aria-[current=page]:text-bordeaux"
+                  >
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>

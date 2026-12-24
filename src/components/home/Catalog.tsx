@@ -1,13 +1,15 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
-import { normalizeSearch, useShop } from "@/components/shop/ShopProvider";
+import { useShop } from "@/components/shop/ShopProvider";
 import { withViewTransition } from "@/components/shop/motion";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { goToProducts, PRODUCTS_ANCHOR_ID } from "@/components/shop/navigation";
 import { getCategoryLabel, homeCategories, sidebarPromo } from "@/data/home";
+import { matchesSearch, shopHref } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
 function useCategorySelection() {
@@ -112,18 +114,16 @@ export function SidebarPromo() {
   );
 }
 
+/** Nombre de produits montrés sur l'accueil ; la boutique affiche tout. */
+const HOME_LIMIT = 12;
+
 /** G. Produits populaires, filtrés par la recherche et la catégorie choisie. */
 export function PopularProducts() {
   const { products: allProducts, query, category, setQuery, setCategory } = useShop();
-  const q = normalizeSearch(query);
-  const products = allProducts.filter((product) => {
-    if (category && product.category !== category) return false;
-    if (!q) return true;
-    const haystack = normalizeSearch(
-      [product.title, getCategoryLabel(product.category), ...(product.keywords ?? [])].join(" "),
-    );
-    return q.split(/\s+/).every((word) => haystack.includes(word));
-  });
+  const q = query.trim();
+  const products = allProducts.filter(
+    (product) => (!category || product.category === category) && matchesSearch(product, q),
+  );
   const filtered = Boolean(q || category);
   const reset = () =>
     withViewTransition(() => {
@@ -145,12 +145,16 @@ export function PopularProducts() {
           >
             Voir tous les produits <Icon name="arrow-right" className="h-4 w-4" />
           </button>
-        ) : null}
+        ) : (
+          <Link href={shopHref()} className="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-bordeaux hover:underline">
+            Voir toute la boutique <Icon name="arrow-right" className="h-4 w-4" />
+          </Link>
+        )}
         <p className={filtered ? "w-full text-sm text-gris-fonce" : "sr-only"} role="status">
           {filtered ? (
             <>
               {products.length} produit{products.length > 1 ? "s" : ""}
-              {q ? <> pour « {query.trim()} »</> : null}
+              {q ? <> pour « {q} »</> : null}
               {category ? <> dans {getCategoryLabel(category)}</> : null}
             </>
           ) : null}
@@ -158,7 +162,7 @@ export function PopularProducts() {
       </div>
       {products.length > 0 ? (
         <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4 xl:gap-5">
-          {products.map((product) => (
+          {products.slice(0, HOME_LIMIT).map((product) => (
             <li key={product.id} style={{ viewTransitionName: `produit-${product.id}` }}>
               <ProductCard product={product} />
             </li>
@@ -183,6 +187,16 @@ export function PopularProducts() {
           </button> : null}
         </div>
       )}
+      {products.length > HOME_LIMIT ? (
+        <div className="mt-6 text-center">
+          <Link
+            href={shopHref({ q: q || null, categorie: category })}
+            className="pressable inline-flex h-12 items-center rounded-full bg-bordeaux px-8 text-sm font-semibold text-white hover:bg-rouge"
+          >
+            Voir les {products.length} produits
+          </Link>
+        </div>
+      ) : null}
       {allProducts.some((product) => product.kind === "demo") ? (
         <p className="mt-4 text-xs text-gris-fonce">
           Les produits marqués « Démo » sont des exemples : photos d&apos;illustration et prix fictifs.

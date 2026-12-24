@@ -17,6 +17,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
+  entries.push({ url: `${siteUrl}/boutique`, lastModified: new Date(), changeFrequency: "daily", priority: 0.9 });
+
   const published = getPublishedSlugs();
   for (const slug of published) {
     entries.push({

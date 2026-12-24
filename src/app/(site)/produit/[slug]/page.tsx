@@ -7,6 +7,7 @@ import { ProductGallery } from "@/components/product/ProductGallery";
 import { ProductCard } from "@/components/shop/ProductCard";
 import { Container } from "@/components/ui/Container";
 import { getCategoryLabel } from "@/data/home";
+import { shopHref } from "@/lib/catalog";
 import { formatPrice } from "@/lib/format";
 import { findProduct, productHref } from "@/lib/product-url";
 import { getProductDetails, getShopData } from "@/lib/shop-data";
@@ -94,7 +95,7 @@ export default async function ProductPage({ params }: Props) {
       <Container size="wide">
         <Breadcrumb
           className="pb-5"
-          items={[{ label: "Accueil", href: "/" }, { label: "Produits", href: "/#produits" }, { label: product.title }]}
+          items={[{ label: "Accueil", href: "/" }, { label: "Boutique", href: "/boutique" }, { label: getCategoryLabel(product.category), href: shopHref({ categorie: product.category }) }, { label: product.title }]}
         />
         <article data-product className="mt-6 grid gap-8 md:mt-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-14">
           <ProductGallery photos={photos} title={product.title} badge={badge} />

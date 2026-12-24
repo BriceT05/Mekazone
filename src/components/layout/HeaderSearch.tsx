@@ -4,10 +4,11 @@ import type { FormEvent } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Icon } from "@/components/ui/Icon";
 import { useShop } from "@/components/shop/ShopProvider";
-import { goToProducts } from "@/components/shop/navigation";
+import { replaceShopFilters } from "@/components/shop/navigation";
+import { SHOP_PATH, shopHref } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
-/** Barre de recherche du header : filtre les produits de démonstration de l'accueil. */
+/** Barre de recherche du header : filtre la page en direct, puis ouvre la boutique. */
 export function HeaderSearch({ className, id }: { className?: string; id: string }) {
   // Saisie liée à l'état partagé : la grille se filtre en direct et les deux champs
   // (desktop et mobile) restent synchronisés.
@@ -17,8 +18,13 @@ export function HeaderSearch({ className, id }: { className?: string; id: string
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setQuery(query.trim());
-    goToProducts(router, pathname);
+    if (pathname !== SHOP_PATH) {
+      router.push(shopHref({ q: query.trim() || null }));
+      return;
+    }
+    // Déjà filtré pendant la frappe : on ferme le clavier et on montre les résultats.
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    document.getElementById("boutique-heading")?.scrollIntoView({ block: "center" });
   };
 
   return (
@@ -33,6 +39,7 @@ export function HeaderSearch({ className, id }: { className?: string; id: string
         onChange={(event) => {
           setQuery(event.target.value);
           setCategory(null);
+          if (pathname === SHOP_PATH) replaceShopFilters({ q: event.target.value });
         }}
         placeholder="Rechercher un produit, une pièce…"
         autoComplete="off"

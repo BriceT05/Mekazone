@@ -24,7 +24,7 @@ export function NotFoundContent() {
         </p>
         <h1 className="mt-8 text-3xl md:text-4xl">Page introuvable</h1>
         <p className="mt-3 max-w-md text-base leading-relaxed text-white/80">
-          Cette page n&apos;existe pas ou a changé d&apos;adresse. Repartez de l&apos;accueil ou d&apos;une catégorie.
+          Cette page n&apos;existe pas ou a changé d&apos;adresse. Repartez de l&apos;accueil ou de la boutique.
         </p>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
           <Link
@@ -34,10 +34,10 @@ export function NotFoundContent() {
             Retour à l&apos;accueil
           </Link>
           <Link
-            href="/#categories"
+            href="/boutique"
             className="pressable inline-flex h-12 items-center rounded-full px-7 font-semibold ring-1 ring-white/35 hover:bg-white/10 focus-visible:outline-white"
           >
-            Voir les catégories
+            Voir la boutique
           </Link>
         </div>
       </Container>

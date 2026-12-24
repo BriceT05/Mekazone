@@ -166,12 +166,3 @@ export function useShop(): ShopContextValue {
   if (!context) throw new Error("useShop doit être utilisé dans <ShopProvider>.");
   return context;
 }
-
-/** Normalise un texte pour la recherche : minuscules, sans accents. */
-export function normalizeSearch(text: string): string {
-  return text
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .trim();
-}

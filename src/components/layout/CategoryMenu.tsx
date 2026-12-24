@@ -2,20 +2,16 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
-import { usePathname, useRouter } from "next/navigation";
+import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
-import { useShop } from "@/components/shop/ShopProvider";
-import { goToProducts } from "@/components/shop/navigation";
 import { getCategoryLabel, homeCategories } from "@/data/home";
+import { shopHref } from "@/lib/catalog";
 import { cn } from "@/lib/cn";
 
-/** Bouton « Toutes les catégories » : menu déroulant qui filtre les produits de l'accueil. */
+/** Bouton « Toutes les catégories » : menu déroulant vers la boutique filtrée. */
 export function CategoryMenu() {
   const [open, setOpen] = useState(false);
   const [preview, setPreview] = useState(homeCategories[0].slug);
-  const { setCategory, setQuery } = useShop();
-  const router = useRouter();
-  const pathname = usePathname();
   const menuId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
@@ -39,12 +35,7 @@ export function CategoryMenu() {
     };
   }, [open]);
 
-  const select = (slug: string | null) => {
-    setCategory(slug);
-    setQuery("");
-    setOpen(false);
-    goToProducts(router, pathname);
-  };
+  const close = () => setOpen(false);
 
   return (
     <div ref={rootRef} className="relative h-full">
@@ -72,9 +63,9 @@ export function CategoryMenu() {
           <ul className="w-full shrink-0 py-2 lg:w-[280px]">
             {homeCategories.map((category) => (
               <li key={category.slug}>
-                <button
-                  type="button"
-                  onClick={() => select(category.slug)}
+                <Link
+                  href={shopHref({ categorie: category.slug })}
+                  onClick={close}
                   onPointerEnter={() => setPreview(category.slug)}
                   onFocus={() => setPreview(category.slug)}
                   className={cn(
@@ -85,17 +76,17 @@ export function CategoryMenu() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img src={category.icon} alt="" className="h-6 w-6" />
                   {category.label}
-                </button>
+                </Link>
               </li>
             ))}
             <li className="mt-1 border-t border-gris-fonce/10 pt-1">
-              <button
-                type="button"
-                onClick={() => select(null)}
+              <Link
+                href={shopHref()}
+                onClick={close}
                 className="flex min-h-12 w-full items-center px-5 text-[15px] font-semibold text-bordeaux hover:bg-gris-clair focus-visible:-outline-offset-2"
               >
                 Tous les produits
-              </button>
+              </Link>
             </li>
           </ul>
           <div aria-hidden="true" className="relative hidden flex-1 bg-noir lg:block">

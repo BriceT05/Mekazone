@@ -27,18 +27,18 @@ export const brand = {
 export const footerShopLinks: FooterLink[] = [
   { label: "Accueil", href: "/" },
   { label: "Nos catégories", href: "/#categories-heading" },
-  { label: "Sélection de produits", href: "/#products-heading" },
+  { label: "Tous les produits", href: "/boutique" },
 ];
 
 // Libellés courts du Footer ; les hrefs sont dérivés des catégories réelles
-// (mêmes ancres que le Header) pour qu'ils ne puissent pas diverger.
+// (mêmes liens que le Header) pour qu'ils ne puissent pas diverger.
 const footerCategoryLabels: Record<string, string> = {
   accessoires: "Accessoires",
 };
 
 export const footerCategoryLinks: FooterLink[] = homeCategories.map((category) => ({
   label: footerCategoryLabels[category.slug] ?? category.label,
-  href: `/#category-${category.slug}`,
+  href: `/boutique?categorie=${category.slug}`,
 }));
 
 export const footerDelivery = {

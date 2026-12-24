@@ -21,6 +21,7 @@ export type IconName =
   | "cart"
   | "search"
   | "menu"
+  | "filter"
   | "chevron-down"
   | "arrow-right"
   | "close"
@@ -51,7 +52,7 @@ export const heroContent = {
   title: "Votre partenaire pièces détachées",
   universes: ["Automobile", "Moto", "Électronique", "Accessoires", "Quincaillerie"],
   cta: "Découvrir la boutique",
-  ctaHref: "/#produits",
+  ctaHref: "/boutique",
   imageAlt: "Voiture de sport rouge dans la pénombre, phares allumés",
 };
 
