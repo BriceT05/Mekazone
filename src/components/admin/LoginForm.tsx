@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { login } from "@/lib/admin/actions";
 import { Field, useSaveForm } from "./ui";
 
@@ -17,6 +18,9 @@ export function LoginForm() {
       >
         {pending ? "Connexion…" : "Se connecter"}
       </button>
+      <Link href="/admin/mot-de-passe-oublie" className="inline-flex min-h-11 items-center text-base font-semibold text-bordeaux underline underline-offset-4">
+        Mot de passe oublié ?
+      </Link>
     </form>
   );
 }

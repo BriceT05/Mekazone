@@ -10,7 +10,7 @@ import { PRODUCT_IMAGES_BUCKET } from "@/lib/supabase/config";
 import { createSessionClient } from "@/lib/supabase/server";
 import type { SiteSettings } from "@/types/settings";
 
-export type FormState = { ok?: number; message?: string; errors?: Errors };
+export type FormState = { ok?: number; message?: string; errors?: Errors; expired?: boolean };
 
 const SAVE_FAILED = "L'enregistrement n'a pas marché. Vérifiez votre connexion internet, puis réessayez.";
 const CHECK_FIELDS = "Corrigez les champs en rouge, puis enregistrez à nouveau.";
